@@ -30,6 +30,15 @@
         ],
         "createdAt": "2026-11-26T04:55:24.975Z",
         "reason": "Agent review: both findings identify the full-viewport loading artwork and Grove Street canvas. These media intentionally reach the viewport edges. Loading text has 5 percent insets and game HUD text has 18px or 4 percent insets. Adding section padding would damage the full-screen game composition."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "templates/index.html"
+        ],
+        "createdAt": "2026-11-26T19:50:46.727Z",
+        "reason": "Agent browser review confirmed heading/body sizes of 44px/18px on desktop and 26.91px/16px on mobile, with overview sizes of 74px/22px and 42px/19px. The template uses external CSS and content slots. All measured heading/body ratios exceed 1.25, so preserve the approved typography."
       }
     ]
   }
