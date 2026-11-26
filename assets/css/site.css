@@ -983,17 +983,17 @@ body[data-section="main"].gta-menu-open .gtasa-notification-container { display:
 .gta-world.is-3d .gta-radar-house { display:none; }
 .gta-world.is-3d .gta-mission { position:absolute; min-width:0; min-height:0; }
 
-/* The illustrated loading screen and the original PC frontend typography. */
+/* Grove Street loading scene and the original PC frontend typography. */
 .gta-loading,.gta-brief { position:relative; width:100%; height:100%; }
 .gta-loading { overflow:hidden; background:#10120f; }
-.gta-loading-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; }
-.gta-loading-footer { position:absolute; left:5%; bottom:5%; width:min(320px,58vw); color:#fff; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
+.gta-loading-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center; }
+.gta-loading::after { content:""; position:absolute; inset:60% 0 0; background:linear-gradient(transparent,#000a); pointer-events:none; }
+.gta-loading-footer { position:absolute; z-index:1; left:5%; bottom:5%; width:min(320px,58vw); color:#fff; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
 .gta-loading-footer p { margin:0 0 10px; font:700 16px/1.4 Futura,Arial,sans-serif; }
 #gta-loading-progress { display:block; appearance:none; width:100%; height:12px; border:2px solid #0c0c0c; border-radius:0; color:#d7d5c7; background:#222; }
 #gta-loading-progress::-webkit-progress-bar { background:#222; }
 #gta-loading-progress::-webkit-progress-value { background:#d7d5c7; }
 #gta-loading-progress::-moz-progress-bar { background:#d7d5c7; }
-.gta-loading-footer button { position:fixed; top:5%; right:5%; min-height:44px; margin:0; padding:10px 16px; border:0; border-radius:0; color:#fff; background:#000b; font:700 14px/1.5 Futura,Arial,sans-serif; cursor:pointer; }
 .gta-loading :focus-visible,.gta-brief :focus-visible { outline:2px solid #accbf1; outline-offset:5px; }
 .gta-brief { overflow:auto; isolation:isolate; background:#000; scrollbar-color:#687d91 #000; scrollbar-width:thin; }
 .gta-brief-art { position:absolute; z-index:-1; inset:0 0 auto auto; width:54%; height:85%; background:url('../game/fronten2/back3.png') top right / contain no-repeat; pointer-events:none; }
@@ -1024,7 +1024,6 @@ body[data-section="main"].gta-menu-open .gtasa-notification-container { display:
  .gta-loading-art { object-position:72% top; }
  .gta-loading-footer { left:6%; bottom:6%; width:62%; }
  .gta-loading-footer p { font-size:14px; }
- .gta-loading-footer button { top:3%; left:6%; right:auto; font-size:13px; }
  .gta-brief-art { width:64%; height:290px; opacity:.4; }
  .gta-brief-content { width:auto; margin:0; padding:36px 26px 32px 36px; }
  .gta-brief h1 { font-size:42px; }

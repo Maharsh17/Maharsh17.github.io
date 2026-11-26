@@ -207,9 +207,6 @@
       finishOpening();
     }
   });
-  listen(loading.querySelector("[data-skip-loading]"), "click", () =>
-    setMode("brief", { quick: true }),
-  );
   listen(enter, "click", function () {
     if (!ready) return;
     window.__gtaEnteredWorld = true;
