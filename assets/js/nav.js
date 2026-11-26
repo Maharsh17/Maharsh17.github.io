@@ -21,6 +21,19 @@
 	if (!window.history || !window.fetch || !window.DOMParser) return;
 
 	var parser = new DOMParser();
+	var navigationVersion = 0;
+	var pageAnimations = [];
+	var homePath = new URL("../../", document.currentScript.src).pathname;
+
+	function clarifyReturn() {
+		if (!window.__gtaEnteredWorld || document.body.dataset.section === "main") return;
+		var back = document.querySelector(".menu-option--back a");
+		if (back && new URL(back.href).pathname === homePath) {
+			back.textContent = "Grove Street";
+			back.setAttribute("aria-label", "Return to Grove Street");
+			back.setAttribute("aria-keyshortcuts", "Escape");
+		}
+	}
 
 	// A persistent node keeps its attributes, not its resolved URLs. The
 	// <audio> src is written relative, so the moment pushState moved the base
@@ -47,7 +60,10 @@
 		return a &&
 			a.href &&
 			a.origin === location.origin &&
+			// Leave skip links and same-page anchors to the browser.
+			!(a.hash && a.pathname === location.pathname && a.search === location.search) &&
 			!a.hasAttribute("download") &&
+			!a.hasAttribute("data-full-page") &&
 			(!a.target || a.target === "_self") &&
 			// Clean URLs end in a slash; 404.html is the one real .html left.
 			(/\/$/.test(a.pathname) || /\.html$/.test(a.pathname));
@@ -107,6 +123,16 @@
 	function swap(html, url) {
 		var doc = parser.parseFromString(html, "text/html");
 		if (!doc.body) throw new Error("no body");
+		// Incoming home markup must not show its no-JS overview for one frame.
+		if (doc.body.dataset.section === "main") {
+			var intro = doc.getElementById("gta-brief");
+			var splash = doc.getElementById("gta-loading");
+			if (intro && splash) {
+				intro.hidden = true;
+				splash.hidden = !intro.hidden;
+				if (window.__gtaEnteredWorld) splash.dataset.returning = "true";
+			}
+		}
 
 		// The URL is updated before anything is inserted, because relative
 		// paths in the incoming markup resolve against document.baseURI at
@@ -123,6 +149,9 @@
 		});
 
 		document.title = doc.title;
+		var description = document.querySelector('meta[name="description"]');
+		var incomingDescription = doc.querySelector('meta[name="description"]');
+		if (description && incomingDescription) description.content = incomingDescription.content;
 		document.body.className = doc.body.className;
 		document.body.dataset.section = doc.body.dataset.section || "";
 
@@ -143,20 +172,48 @@
 			}
 			runScript(el);
 		});
+		clarifyReturn();
 		window.scrollTo(0, 0);
+		// The selected link is gone. Give keyboard and screen-reader users a
+		// meaningful starting point in the newly loaded page.
+		var main = document.querySelector("main");
+		if (main) main.focus({ preventScroll: true });
 	}
 
 	function go(url, push) {
+		var version = ++navigationVersion;
 		return fetch(url, { credentials: "same-origin" })
 			.then(function (r) {
 				if (!r.ok) throw new Error(r.status);
 				return r.text();
 			})
-			.then(function (html) { swap(html, push ? url : location.href); })
+			.then(async function (html) {
+				if (version !== navigationVersion) return;
+				var previous = Array.from(document.querySelectorAll("body > main, body > .menu-header, body > .menu-footer"));
+				var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+				var opacities = previous.map(function (node) { return getComputedStyle(node).opacity; });
+				pageAnimations.forEach(function (animation) { animation.cancel(); });
+				previous.forEach(function (node) { node.inert = true; });
+				var world = document.getElementById("gta-world");
+				if (world) world.dispatchEvent(new Event("gta:transition"));
+				if (previous.length && !reduced) {
+					pageAnimations = previous.map(function (node, i) {
+						return node.animate([{opacity:opacities[i]}, {opacity:0}], {duration:220, easing:"ease-in", fill:"forwards"});
+					});
+					await Promise.all(pageAnimations.map(function (animation) { return animation.finished.catch(function () {}); }));
+				}
+				if (version !== navigationVersion) return;
+				swap(html, push ? url : location.href);
+				if (!reduced) {
+					pageAnimations = Array.from(document.querySelectorAll("body > main, body > .menu-header, body > .menu-footer")).map(function (node) {
+						var animation = node.animate([{opacity:0}, {opacity:1}], {duration:320, easing:"ease-out"});
+						animation.finished.catch(function () {});
+						return animation;
+					});
+				}
+			})
 			.catch(function () {
-				// Any failure falls back to a real navigation. A visitor who
-				// cannot reach a page is never left on the old one.
-				location.href = url;
+				if (version === navigationVersion) location.href = url;
 			});
 	}
 
@@ -164,12 +221,55 @@
 		if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
 			e.shiftKey || e.altKey) return;
 		var a = e.target.closest && e.target.closest("a");
+		if (a && !a.hasAttribute("data-full-page") && !a.hasAttribute("download") &&
+			(!a.target || a.target === "_self") && window.GrovePortfolio?.handles(a.href)) {
+			e.preventDefault();
+			window.GrovePortfolio.open(a.href);
+			return;
+		}
 		if (!isInternal(a)) return;
 		e.preventDefault();
 		go(a.href, true);
 	});
 
 	window.addEventListener("popstate", function () {
+		if (window.GrovePortfolio?.syncLocation()) return;
 		go(location.href, false);
+	});
+
+	// Game-style selection supplements the normal Tab order.
+	document.addEventListener("keydown", function (e) {
+		if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+		if (e.key === "Escape" && !e.repeat && !e.defaultPrevented &&
+			document.body.dataset.section !== "main" && window.__gtaEnteredWorld &&
+			!document.querySelector("dialog[open], [aria-modal='true']") &&
+			!e.target.closest("input, textarea, select, [contenteditable='true']")) {
+			var back = document.querySelector(".menu-option--back a");
+			if (back && new URL(back.href).pathname === homePath) {
+				e.preventDefault();
+				back.click();
+			}
+			return;
+		}
+		var menu = e.target.closest && e.target.closest(".site-home-menu, .menu-container--options");
+		var entering = !menu && document.body.dataset.section === "main" &&
+			(e.target === document.body || e.target === document.querySelector("main"));
+		if (entering) menu = document.querySelector(".site-home-menu");
+		if (menu && menu.closest("[hidden]")) return;
+		if (menu && entering && e.key === "Enter") {
+			var selected = menu.querySelector(".is-selected a");
+			if (selected) { e.preventDefault(); selected.click(); }
+			return;
+		}
+		if (!menu || ["ArrowUp", "ArrowDown", "Home", "End"].indexOf(e.key) < 0) return;
+		var links = Array.prototype.slice.call(menu.querySelectorAll("a[href]"));
+		var index = links.indexOf(document.activeElement);
+		if (index < 0 && entering) index = links.indexOf(menu.querySelector(".is-selected a"));
+		if (index < 0) return;
+		e.preventDefault();
+		if (e.key === "Home") index = 0;
+		else if (e.key === "End") index = links.length - 1;
+		else index = (index + (e.key === "ArrowDown" ? 1 : -1) + links.length) % links.length;
+		links[index].focus();
 	});
 })();

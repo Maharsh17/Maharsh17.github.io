@@ -13,26 +13,30 @@
 	<link rel="stylesheet" href="../assets/vendor/notify/css/gtasa-notification.min.css">
 	<link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body data-section="loadgame" class="container site-tall">
+<body data-section="loadgame" class="container site-tall portfolio-page">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header">
 		<h1 class="menu-title">Projects</h1>
-		<div class="menu-subtitle">Select save file to load:</div>
+		<div class="menu-subtitle">Research, software and personal projects.</div>
 		<div style="background-image: url('../assets/vendor/menu/images/back2.png');" class="menu-image"></div>
 	</header>
-	<main class="menu-content site-scroll">
-		<div id="project-bands" class="site-rows site-measure"></div>
+	<main id="main-content" tabindex="-1" class="menu-content site-scroll portfolio-content">
+		<div id="project-bands" class="site-rows site-measure" aria-live="polite" aria-busy="true">
+			<p class="site-prose">Loading projects&hellip;</p>
+		</div>
+		<noscript><p class="site-prose">Enable JavaScript to browse project details, or <a href="https://github.com/Maharsh17">view my work on GitHub</a>.</p></noscript>
 	</main>
 	<footer class="menu-footer">
 		<span class="menu-option menu-option--back"><a href="../">back</a></span>
-		<p class="menu-footer-message">Hover a project for detail. Linked entries open on GitHub.</p>
 	</footer>
 	<div id="shell" data-keep>
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="../assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="../assets/audio/theme.mp3"></audio>
 	</div>
@@ -44,5 +48,6 @@
 	<script src="../assets/js/menu-sound.js" data-keep></script>
 	<script src="../assets/js/projects.js"></script>
 	<script src="../assets/js/site.js"></script>
+	<script src="../assets/js/briefings.js"></script>
 </body>
 </html>

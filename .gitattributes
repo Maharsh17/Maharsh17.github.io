@@ -1,0 +1,2 @@
+# Preserve upstream shader-string formatting in the generated Three.js bundle.
+assets/lib/gta-engine.js linguist-generated=true -whitespace

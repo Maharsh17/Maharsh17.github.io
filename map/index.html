@@ -15,8 +15,9 @@
 	<link rel="stylesheet" href="../assets/css/site.css">
 </head>
 <body data-section="map" class="container container--map">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header"></header>
-	<main class="menu-content site-map">
+	<main id="main-content" tabindex="-1" class="menu-content site-map">
 		<div class="site-map-frame">
 			<div id="map"></div>
 			<p class="site-map-status"></p>
@@ -24,15 +25,16 @@
 	</main>
 	<footer class="menu-footer">
 		<span class="menu-option menu-option--back-left"><a href="../">back</a></span>
-		<span class="menu-map--message">drag to pan &middot; scroll to zoom<br>hover a marker for my places</span>
+		<span class="menu-map--message">drag to pan / scroll to zoom<br>hover a marker for my places</span>
 	</footer>
 	<div id="shell" data-keep>
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="../assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="../assets/audio/theme.mp3"></audio>
 	</div>

@@ -14,12 +14,13 @@
 	<link rel="stylesheet" href="../../assets/css/site.css">
 </head>
 <body data-section="brief" class="container site-tall">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header">
 		<h1 class="menu-title">The byte that lied</h1>
 		<div class="menu-subtitle">17 AUG 2026</div>
 		<div style="background-image: url('../../assets/game/fronten2/back5.png');" class="menu-image"></div>
 	</header>
-	<main class="menu-content site-scroll">
+	<main id="main-content" tabindex="-1" class="menu-content site-scroll">
 		<div class="site-prose site-post">
 <p>This site runs on textures pulled straight out of a retail copy of GTA San Andreas. The game keeps them in TXD archives, a RenderWare format that is a tree of chunks, each with a type, a size, and a version. Walking the tree is easy. Decoding what you find is where it got interesting.</p>
 <p>Every texture header has a field called <code>compression</code>. On the first pass I read that byte, saw zero, and wrote a decoder for raw pixel data. What came out was noise. Not slightly wrong colors, not a flipped channel. Noise.</p>
@@ -41,9 +42,10 @@
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="../../assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="../../assets/audio/theme.mp3"></audio>
 	</div>

@@ -8,39 +8,92 @@
 	<link rel="icon" type="image/png" sizes="32x32" href="./assets/vendor/menu/images/favicon-32x32.png">
 	<link rel="icon" type="image/png" sizes="96x96" href="./assets/vendor/menu/images/favicon-96x96.png">
 	<link rel="icon" type="image/png" sizes="16x16" href="./assets/vendor/menu/images/favicon-16x16.png">
-	<meta name="description" content="Maharsh Jani - CS &amp; Learning Sciences at UIUC. Projects, experience, and contact.">
+	<meta name="description" content="Maharsh Jani - CS &amp; Learning Sciences at UIUC. Software for AI tutors, research projects, experience, and writing on education and technology.">
 	<meta property="og:type" content="website">
 	<meta property="og:title" content="Maharsh Jani">
+	<link rel="preload" as="font" type="font/woff2" href="./assets/vendor/menu/fonts/Pricedown/PricedownBl-Regular.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="./assets/vendor/menu/fonts/Futura/Futura-Bold.woff2" crossorigin>
+	<link rel="preload" as="font" type="font/woff2" href="./assets/vendor/menu/fonts/BankGothic/BankGothicBold.woff2" crossorigin>
 	<link rel="stylesheet" href="./assets/vendor/menu/fonts/myfonts.min.css">
 	<link rel="stylesheet" href="./assets/vendor/menu/css/normalize.min.css">
 	<link rel="stylesheet" href="./assets/vendor/menu/css/gtasamenu.min.css">
 	<link rel="stylesheet" href="./assets/vendor/notify/css/gtasa-notification.min.css">
 	<link rel="stylesheet" href="./assets/css/site.css">
+	<link rel="preload" as="image" href="./assets/game/loading/cj.webp">
 </head>
-<body data-section="main" class="container">
-	<header class="menu-header">
-		<h1 class="menu-title site-logo">Maharsh Jani</h1>
-		<div class="menu-subtitle site-logo-sub">Computer Science &amp; Learning Sciences @ UIUC</div>
-		<div style="background-image: url('./assets/vendor/menu/images/back8.png');" class="menu-image"></div>
-	</header>
-	<main class="menu-content">
-		<ul class="menu-container">
-			<li class="menu-option"><a href="./experience/">experience</a></li>
-			<li class="menu-option"><a href="./projects/">projects</a></li>
-			<li class="menu-option"><a href="./blog/">blog</a></li>
-			<li class="menu-option"><a href="./map/">map</a></li>
-			<li class="menu-option"><a href="./contact/">contact</a></li>
-			<li class="menu-option"><a href="./quit/">quit game</a></li>
-		</ul>
+<body data-section="main" class="container gta-menu-open">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
+	<main id="main-content" tabindex="-1" class="gta-home">
+		<section id="gta-loading" class="gta-loading" aria-label="Loading Grove Street" hidden>
+			<img class="gta-loading-art" src="./assets/game/loading/cj.webp" alt="" width="1600" height="1200">
+			<div class="gta-loading-footer"><p id="gta-loading-status" role="status">Loading Grove Street</p><progress id="gta-loading-progress" max="100" value="0" aria-label="Loading Grove Street">0%</progress><button type="button" data-skip-loading>Read my overview</button></div>
+		</section>
+		<section id="gta-brief" class="gta-brief" aria-labelledby="gta-brief-name">
+			<div class="gta-brief-art" aria-hidden="true"></div>
+			<div class="gta-brief-content">
+				<h1 id="gta-brief-name" tabindex="-1">Maharsh Jani</h1>
+				<p class="gta-brief-education">Computer Science &amp; Learning Sciences<br>University of Illinois Urbana-Champaign<br><span class="gta-brief-school-meta"><span>Expected May 2028</span><span>4.0 GPA</span></span></p>
+				<p class="gta-brief-intro">I build real-time learning tools for AI tutors.</p>
+				<dl class="gta-brief-work">
+					<div><dt>NSF AI INVITE Institute</dt><dd><span class="gta-brief-role">Software Engineer</span>Built a live dashboard that turns 41K+ robotics session events into context for AI tutors.</dd></div>
+					<div><dt>DevAda / FireWatch</dt><dd><span class="gta-brief-role">Lead Software Engineer</span>Lead four developers building FireWatch, a wildfire severity forecast using 11K+ fire observations.</dd></div>
+				</dl>
+				<nav class="gta-brief-links" aria-label="Recruiter quick links"><a href="./Maharsh_Jani_Resume_.pdf" data-brief-choice><span class="gta-brief-link-label">Resume <small>(PDF)</small></span></a><a href="./projects/" data-brief-choice><span class="gta-brief-link-label">Projects</span></a><a href="./contact/" data-brief-choice><span class="gta-brief-link-label">Contact</span></a></nav>
+				<div class="gta-brief-continue"><button type="button" data-enter-world data-brief-choice hidden>Enter Grove Street</button><p id="gta-brief-note">Explore my portfolio as CJ.</p></div>
+			</div>
+		</section>
+		<section id="gta-world" class="gta-world" aria-label="Explore Maharsh's portfolio in Grove Street" hidden>
+			<div class="gta-street" aria-hidden="true"></div><canvas id="gta-scene" class="gta-scene" aria-label="Third-person Grove Street. WASD moves CJ, drag to look, Shift sprints, Space jumps."></canvas>
+			<header class="gta-help">
+				<h1>Maharsh Jani</h1>
+				<div class="gta-arrival-frame"><div class="gta-arrival" id="gta-arrival"><div class="gta-arrival-copy">
+					<p class="gta-arrival-intro">I build real-time learning tools for AI tutors.</p>
+					<p class="gta-identity">CS &amp; Learning Sciences at UIUC</p>
+				</div></div></div>
+				<nav class="gta-world-links" aria-label="Quick portfolio links"><a href="./Maharsh_Jani_Resume_.pdf" target="_blank" rel="noopener" aria-label="Resume PDF, opens in a new tab">Resume <small>PDF</small></a></nav>
+			</header>
+			<div class="gta-game-hud" role="img" aria-label="Money $0. Health 100 percent. Wanted level 0 of 6."><img src="./assets/game/hud/fist.png" alt=""><div><span id="gta-clock">12:00</span><i class="gta-armor" hidden></i><i class="gta-health"></i><span class="gta-money">$00000000</span><span class="gta-wanted" aria-hidden="true"><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span></span></div></div>
+			<p id="gta-cheat-feedback" class="gta-cheat-feedback" role="status" hidden></p><p id="gta-wasted" class="gta-wasted" role="status" hidden>Wasted</p>
+			<nav class="gta-missions" aria-label="Portfolio missions">
+				<a class="gta-mission is-active" style="--x:34%;--y:55%;--marker:#e2c95d" href="./projects/" data-mission="projects" data-title="projects" data-note="Research, software &amp; personal builds"><span class="gta-marker" aria-hidden="true"><img src="./assets/game/hud/radar_modGarage.png" alt=""></span><span class="gta-mission-name">projects</span></a>
+				<a class="gta-mission" style="--x:66%;--y:45%;--marker:#73b65a" href="./experience/" data-mission="experience" data-title="experience" data-note="Research &amp; engineering at Illinois"><span class="gta-marker" aria-hidden="true"><img src="./assets/game/hud/radar_school.png" alt=""></span><span class="gta-mission-name">experience</span></a>
+				<a class="gta-mission" style="--x:79%;--y:64%;--marker:#b2c9ee" href="./contact/" data-mission="contact" data-title="contact" data-note="Email, LinkedIn &amp; GitHub"><span class="gta-marker" aria-hidden="true"><img src="./assets/game/hud/radar_CJ.png" alt=""></span><span class="gta-mission-name">contact</span></a>
+			</nav>
+			<div class="gta-touch-controls"><div class="gta-touch-stick" role="group" aria-label="Move CJ"><span></span></div><div class="gta-touch-buttons"><button type="button" data-game-jump aria-label="Jump">Jump</button><button type="button" data-game-exit aria-label="Remove jetpack" hidden>Exit</button></div></div>
+			<footer class="gta-world-footer">
+				<div class="gta-radar-cluster"><div class="gta-radar" role="img" aria-label="Grove Street minimap showing CJ and portfolio markers"><span class="gta-radar-face"></span><img class="gta-radar-center" src="./assets/game/hud/radar_centre.png" alt=""><img class="gta-radar-house" src="./assets/game/hud/radar_saveGame.png" alt=""><img class="gta-radar-north" src="./assets/game/hud/radar_north.png" alt=""></div><span class="gta-area">Grove Street</span></div>
+				<div class="gta-mission-context"><button id="gta-action-prompt" type="button" hidden></button><p class="gta-subtitle" id="gta-mission-hint" role="status"></p></div>
+			</footer>
+            <nav class="grove-navigation" aria-label="Portfolio"><a href="./projects/">Projects</a><a href="./experience/">Experience</a><a href="./writings/">Writings</a><a href="#about">About</a><a href="./contact/">Contact</a></nav>
+		</section>
+        <dialog id="grove-panel" class="grove-panel" aria-labelledby="grove-panel-title">
+            <header class="grove-panel-head"><h2 id="grove-panel-title" tabindex="-1">Projects</h2><a class="grove-panel-resume" href="./Maharsh_Jani_Resume_.pdf" target="_blank" rel="noopener">Resume (PDF)</a><button type="button" class="grove-panel-close" aria-label="Return to Grove Street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Return</span></button></header>
+            <div class="grove-panel-content portfolio-content" aria-busy="false"></div>
+            <nav class="grove-panel-nav" aria-label="Portfolio sections"><a href="./projects/">Projects</a><a href="./experience/">Experience</a><a href="./writings/">Writings</a><a href="#about">About</a><a href="./contact/">Contact</a></nav>
+        </dialog>
+        <template id="grove-about">
+            <h3>Maharsh Jani</h3>
+            <p class="briefing-subtitle">Computer Science &amp; Learning Sciences / UIUC</p>
+            <p>At the NSF AI INVITE Institute, I build software that turns robotics session data into context for AI tutors. At DevAda, I lead four developers building FireWatch, a wildfire severity forecast.</p>
+            <p>I’m from India, and I write about education and technology on Substack.</p>
+            <p>BS Computer Science &amp; Learning Sciences, University of Illinois Urbana-Champaign.<br>Expected May 2028. GPA 4.0.</p>
+            <div class="portfolio-more"><a href="./experience/">My experience</a><a href="./writings/">My writing</a><a href="./map/" data-full-page>My places</a></div>
+            <div class="portfolio-settings"><a href="#audio">Audio</a></div>
+        </template>
+        <template id="grove-audio">
+            <p class="portfolio-lead">The Theme from San Andreas</p><p>Michael Hunter</p>
+            <div class="portfolio-audio"><button type="button" data-theme-toggle>Play theme</button><label>Volume <input type="range" min="0" max="100" step="1" data-theme-volume></label></div>
+        </template>
+		<div class="gta-scene-curtain" aria-hidden="true" hidden></div>
 	</main>
-	<footer class="menu-footer"></footer>
 	<div id="shell" data-keep>
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="./assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="./assets/audio/theme.mp3"></audio>
 	</div>
@@ -51,5 +104,9 @@
 	<script src="./assets/js/nav.js" data-keep></script>
 	<script src="./assets/js/menu-sound.js" data-keep></script>
 	<script src="./assets/js/site.js"></script>
+	<script src="./assets/js/briefings.js"></script>
+	<script src="./assets/js/projects.js"></script>
+	<script src="./assets/js/portfolio.js"></script>
+	<script src="./assets/js/walk.js"></script>
 </body>
 </html>

@@ -13,68 +13,55 @@
 	<link rel="stylesheet" href="../assets/vendor/notify/css/gtasa-notification.min.css">
 	<link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body data-section="missions" class="container site-tall">
+<body data-section="missions" class="container site-tall portfolio-page">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header">
 		<h1 class="menu-title">Experience</h1>
 		<div style="background-image: url('../assets/game/fronten2/back7.png');" class="menu-image"></div>
 	</header>
-	<main class="menu-content site-scroll">
+	<main id="main-content" tabindex="-1" class="menu-content site-scroll portfolio-content">
 		<div class="site-prose site-measure">
 			<article class="site-role">
 				<div class="site-role-head">
 					<h2>NSF AI INVITE Institute</h2>
-					<span class="site-role-meta">Software Engineer &middot; Champaign, IL &middot; Dec 2025 to present</span>
+					<span class="site-role-meta">Software Engineer / Champaign, IL / Dec 2025 to present</span>
 				</div>
-				<ul>
-					<li>Built a real-time learning analytics tool that helps AI tutors catch struggling students mid-lesson, capturing 9 live signals from student code and robot movement at sub-second latency.</li>
-					<li>Shipped a live session dashboard, demoed to NSF site visit reviewers, turning 41K+ events into structured context for AI tutors.</li>
-					<li>Cut database storage 84% with a normalized 5-table redesign, recovered 24 hours of silently dropped logs per query, and added a health endpoint that auto-degrades to 503.</li>
-					<li>Launched an agent intervention platform letting a 10+ person team deploy tutor behaviors by config change, evaluating rules against 200K+ events on a 5 second cycle.</li>
-				</ul>
+				<p>I build real-time learning analytics for AI tutors. The pipeline captures nine signals from student code and robot movement at sub-second latency. I shipped a dashboard that turns 41K+ events into context for tutors and demoed it to NSF site visit reviewers.</p>
+				<p>Redesigned the data model to cut storage by 84% and recover 24 hours of missing logs per query. I also built an intervention platform that lets a 10+ person team deploy tutor behaviors through configuration, evaluating rules against 200K+ events every five seconds.</p>
 			</article>
 
 			<article class="site-role">
 				<div class="site-role-head">
 					<h2>Illinois Women in CS DevAda</h2>
-					<span class="site-role-meta">Lead Software Engineer &middot; Champaign, IL &middot; Jan 2026 to present</span>
+					<span class="site-role-meta">Lead Software Engineer / Champaign, IL / Jan 2026 to present</span>
 				</div>
-				<ul>
-					<li>Led 4 developers across 10 weekly sprints from zero ML experience to a deployed product.</li>
-					<li>Built FireWatch, forecasting wildfire severity 52 weeks out, merging 3 federal datasets and 11K+ fire observations into one live pipeline.</li>
-					<li>Engineered the stack end to end: 8 model-ready features, a time series model, and an interactive Streamlit and PyDeck map.</li>
-				</ul>
+				<p>I lead four developers building FireWatch, a wildfire severity forecast. We combine three federal datasets and 11K+ fire observations to forecast 52 weeks ahead.</p>
+				<p>Took the team from zero ML experience to a deployed product over 10 weekly sprints. Built eight model-ready features, a time-series model, and an interactive Streamlit and PyDeck map.</p>
 			</article>
 
 			<article class="site-role">
 				<div class="site-role-head">
 					<h2>Student Alumni Ambassadors</h2>
-					<span class="site-role-meta">VP of Alumni Relations &middot; Champaign, IL &middot; Mar 2026 to present</span>
+					<span class="site-role-meta">VP of Alumni Relations / Champaign, IL / Mar 2026 to present</span>
 				</div>
-				<ul>
-					<li>Organize events hosting 250+ guests and coordinate 10+ volunteers across 7 game days for a 90-member organization.</li>
-					<li>Built a 650-person alumni database with outreach templates.</li>
-				</ul>
+				<p>Organize events for 250+ guests and coordinate 10+ volunteers across seven game days in a 90-member organization. Built a 650-person alumni database with outreach templates.</p>
 			</article>
 
 			<article class="site-role">
 				<div class="site-role-head">
 					<h2>Management Leadership for Tomorrow</h2>
-					<span class="site-role-meta">Career Prep Fellow &middot; Remote &middot; Jan 2026 to present</span>
+					<span class="site-role-meta">Career Prep Fellow / Remote / Jan 2026 to present</span>
 				</div>
-				<ul>
-					<li>Selected for a competitive 18-month program with partners including LinkedIn, Bloomberg, and Deloitte.</li>
-				</ul>
+				<p>Selected for an 18-month Career Prep program with partners including LinkedIn, Bloomberg and Deloitte.</p>
 			</article>
 
 			<article class="site-role">
 				<div class="site-role-head">
 					<h2>University of Illinois Urbana-Champaign</h2>
-					<span class="site-role-meta">BS Computer Science &amp; Learning Sciences &middot; expected May 2028 &middot; GPA 4.0</span>
+					<span class="site-role-meta">BS Computer Science &amp; Learning Sciences / expected May 2028 / GPA 4.0</span>
 				</div>
-				<ul>
-					<li>Chancellor's Scholar (top 1%), James Scholar, Dean's List x3, We CU Scholar.</li>
-					<li>CS Student Ambassadors, Research Scholar, Peer Mentoring Center, Teach for America Ignite.</li>
-				</ul>
+				<p>Chancellor’s Scholar (top 1%), James Scholar, Dean’s List three times, and We CU Scholar.</p>
+				<p>CS Student Ambassadors, Research Scholar, Peer Mentoring Center, and Teach for America Ignite.</p>
 			</article>
 
 			<p><a href="../Maharsh_Jani_Resume_.pdf">Download the full resume (PDF)</a></p>
@@ -87,9 +74,10 @@
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="../assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="../assets/audio/theme.mp3"></audio>
 	</div>
@@ -100,5 +88,6 @@
 	<script src="../assets/js/nav.js" data-keep></script>
 	<script src="../assets/js/menu-sound.js" data-keep></script>
 	<script src="../assets/js/site.js"></script>
+	<script src="../assets/js/briefings.js"></script>
 </body>
 </html>

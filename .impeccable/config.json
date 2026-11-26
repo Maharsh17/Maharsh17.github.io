@@ -1,0 +1,36 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/css/site.css"
+        ],
+        "createdAt": "2026-11-25T21:04:49.754Z",
+        "reason": "Agent review: the three findings are pre-existing code-block and quotation markers plus the horizontal time-of-day sky strip; none is a card side-tab. The user confirmed retaining and strengthening the GTA theme."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html",
+          "projects/index.html"
+        ],
+        "createdAt": "2026-11-25T21:05:06.140Z",
+        "reason": "Agent review: both findings identify the existing body::before horizontal time-of-day sky strip, not a card side-tab. The user confirmed retaining and strengthening the GTA theme."
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-26T04:55:24.975Z",
+        "reason": "Agent review: both findings identify the full-viewport loading artwork and Grove Street canvas. These media intentionally reach the viewport edges. Loading text has 5 percent insets and game HUD text has 18px or 4 percent insets. Adding section padding would damage the full-screen game composition."
+      }
+    ]
+  }
+}

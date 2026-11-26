@@ -32,7 +32,7 @@
 	var current = null;
 
 	document.addEventListener("mouseover", function (e) {
-		var option = e.target.closest ? e.target.closest(".menu-option") : null;
+		var option = e.target.closest ? e.target.closest(".menu-option, [data-brief-choice]") : null;
 		if (option === current) return;
 		current = option;
 		if (!option) return;

@@ -14,7 +14,8 @@
 	<link rel="stylesheet" href="./assets/css/site.css">
 </head>
 <body data-section="wasted" class="site-wasted">
-	<main class="site-wasted-inner">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
+	<main id="main-content" tabindex="-1" class="site-wasted-inner">
 		<h1 class="site-wasted-word">Wasted</h1>
 		<p class="site-wasted-sub">That page does not exist.</p>
 		<p class="site-wasted-nav"><a href="./">respawn</a></p>
@@ -23,9 +24,10 @@
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="./assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="./assets/audio/theme.mp3"></audio>
 	</div>

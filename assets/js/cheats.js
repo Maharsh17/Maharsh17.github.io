@@ -1,122 +1,216 @@
-/* Cheat codes. Type a real San Andreas code anywhere on the site.
- *
- * Loaded on every page. Keeps a rolling buffer of the last N letters typed and
- * matches it against the codes below. Every code does the same thing: the
- * game's own wording from american.gxt, and every stat bar on the page filled.
- *
- * Deliberately undiscoverable: nothing on the site advertises this. A visitor
- * who knows GTA finds it; everyone else sees a clean site. */
+/* Real session cheats for the bounded Grove Street playground. */
 (function () {
-	if (typeof GTASA === "undefined") return;
+  if (window.GroveCheats) return;
+  const state = {
+    money: 0, health: 100, armor: 0, wanted: 0,
+    wantedLocked: false, invulnerable: false, superJump: false,
+    jetpack: false, timeScale: 1, gameMinutes: 360,
+  };
+  const base = document.currentScript.src;
+  const tone = new Audio(new URL('../vendor/notify/sounds/notification.wav', base));
+  tone.volume = 0.25;
+  const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+  let buffer = '', lastLetter = 0, feedbackTimer, feedbackAnimation, starTimer;
+  let moneyFrame = 0, displayedMoney = 0, moneyTarget = 0, lastWanted = 0;
+  let moneyElement = null;
+  const snapshot = () => ({ ...state });
+  function describeHud(hud) {
+    if (!hud) return;
+    hud.setAttribute('aria-label', 'Game time ' + hud.querySelector('#gta-clock').textContent +
+      '. Money $' + state.money.toLocaleString('en-US') + '. Health ' + state.health +
+      ' percent. Armor ' + state.armor + ' percent. Wanted level ' + state.wanted + ' of 6.');
+  }
+  function paintClock() {
+    const clock = document.getElementById('gta-clock');
+    if (!clock) return;
+    const minutes = Math.floor(state.gameMinutes);
+    const text = String(Math.floor(minutes / 60)).padStart(2, '0') + ':' + String(minutes % 60).padStart(2, '0');
+    if (clock.textContent !== text) {
+      clock.textContent = text;
+      describeHud(clock.closest('.gta-game-hud'));
+    }
+  }
+  function paintMoney(element) {
+    if (element !== moneyElement) {
+      cancelAnimationFrame(moneyFrame);
+      moneyFrame = 0;
+      moneyElement = element;
+      displayedMoney = moneyTarget;
+    }
+    if (moneyTarget === state.money) {
+      element.textContent = '$' + String(Math.round(displayedMoney)).padStart(8, '0');
+      return;
+    }
+    cancelAnimationFrame(moneyFrame);
+    moneyTarget = state.money;
+    const start = displayedMoney, target = moneyTarget, began = performance.now();
+    function frame(now) {
+      if (!element.isConnected) { displayedMoney = moneyTarget; moneyFrame = 0; return; }
+      const t = reducedMotion.matches ? 1 : Math.min(1, (now - began) / 800);
+      displayedMoney = Math.round(start + (target - start) * (1 - (1 - t) ** 3));
+      element.textContent = '$' + String(displayedMoney).padStart(8, '0');
+      moneyFrame = t < 1 ? requestAnimationFrame(frame) : 0;
+    }
+    frame(began);
+  }
 
-	var BUFFER_MAX = 0;
-	var buffer = "";
-
-	// Absolute, because a cheat can be typed on any page and the pages sit at
-	// three different depths.
-	var HERE = (document.currentScript && document.currentScript.src) || location.href;
-	var AWSHI = new Audio(new URL("../audio/awshi.mp3", HERE).href);
-	// Fetched up front so the clip is ready the instant HESOYAM is typed.
-	AWSHI.preload = "auto";
-	// The vendor default soundUrl is relative and wrong for this layout, so the
-	// notification sound only fires if we hand it an absolute one.
-	var NOTIFY_WAV = new URL("../vendor/notify/sounds/notification.wav", HERE).href;
-
-	/* HESOYAM plays the tone and then the sound bite, one after the other. The
-	   library only fires its clip and forgets it, with no hook for the end, so
-	   HESOYAM owns its own tone and chains off that instead. */
-	var TONE = new Audio(NOTIFY_WAV);
-	TONE.preload = "auto";
-
-	function playAwshi() {
-		AWSHI.currentTime = 0;
-		// A blocked or missing clip just stays quiet.
-		AWSHI.play().catch(function () {});
-	}
-
-	TONE.addEventListener("ended", playAwshi);
-
-	/* Fill every stat bar, hold, then restore. Works on the stats page and the
-	   weapons page, both of which render .gtasa-stats-bar--progress or
-	   .site-wbar-fill children. */
-	function maxBars() {
-		var fills = document.querySelectorAll(
-			".gtasa-stats-bar--progress > div, .site-wbar-fill");
-		if (!fills.length) return;
-		var previous = [];
-		var i;
-		for (i = 0; i < fills.length; i++) {
-			previous.push(fills[i].style.width);
-			fills[i].style.transition = "width .4s ease";
-			fills[i].style.width = "100%";
-		}
-		setTimeout(function () {
-			for (var j = 0; j < fills.length; j++) {
-				fills[j].style.width = previous[j];
-			}
-		}, 6000);
-	}
-
-	// Code to the line the game prints when you enter it. Every code behaves
-	// identically, so this is a table rather than thirteen copies of HESOYAM.
-	var CODES = {
-		HESOYAM: "$250,000, full health, full armour",
-		BAGUVIX: "Infinite health",
-		LXGIWYL: "Weapon set 1",
-		PROFESSIONALSKIT: "Weapon set 2",
-		FULLCLIP: "Infinite ammo, no reload",
-		ROCKETMAN: "Jetpack",
-		JUMPJET: "Spawn Hydra",
-		OHDUDE: "Spawn Hunter",
-		AIWPRTON: "Spawn Rhino",
-		CHITTYCHITTYBANGBANG: "Cars can fly",
-		AEZAKMI: "Never wanted",
-		BRINGITON: "Six star wanted level",
-		STATEOFEMERGENCY: "Riot mode"
-	};
-
-	// Longest code decides how much history we need to keep.
-	for (var code in CODES) {
-		if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-			BUFFER_MAX = Math.max(BUFFER_MAX, code.length);
-		}
-	}
-
-	function activate(code) {
-		var hesoyam = code === "HESOYAM";
-		GTASA.notification({
-			message: "Cheat activated~n~~n~" + CODES[code],
-			position: "bottom right",
-			time: 4000,
-			// Every other code lets the library play the tone. HESOYAM plays
-			// its own below, so it can follow it with the sound bite.
-			enableSound: !hesoyam,
-			soundUrl: NOTIFY_WAV
-		});
-		maxBars();
-		if (!hesoyam) return;
-		// Rewound so a second HESOYAM restarts the run instead of no-opping.
-		// If the tone cannot play at all, go straight to the sound bite rather
-		// than losing it to a silent first half.
-		TONE.currentTime = 0;
-		TONE.play().catch(playAwshi);
-	}
-
-	document.addEventListener("keydown", function (e) {
-		// Ignore typing in a field, and ignore modified keys.
-		var tag = (e.target && e.target.tagName) || "";
-		if (tag === "INPUT" || tag === "TEXTAREA" || e.ctrlKey || e.metaKey) return;
-		if (!/^[a-zA-Z]$/.test(e.key)) return;
-
-		buffer = (buffer + e.key.toUpperCase()).slice(-BUFFER_MAX);
-
-		for (var code in CODES) {
-			if (!Object.prototype.hasOwnProperty.call(CODES, code)) continue;
-			if (buffer.slice(-code.length) === code) {
-				buffer = "";
-				activate(code);
-				return;
-			}
-		}
-	});
+  function paint() {
+    const hud = document.querySelector('.gta-game-hud');
+    if (!hud) return;
+    paintMoney(hud.querySelector('.gta-money'));
+    paintClock();
+    hud.style.setProperty('--health', state.health + '%');
+    hud.style.setProperty('--armor', state.armor + '%');
+    hud.querySelector('.gta-armor').hidden = state.armor === 0;
+    const stars = [...hud.querySelectorAll('.gta-star')];
+    stars.forEach((star, i) => {
+      star.classList.toggle('is-lit', i < state.wanted);
+      if (state.wanted !== lastWanted)
+        star.classList.toggle('is-new', i >= lastWanted && i < state.wanted);
+    });
+    if (state.wanted !== lastWanted) {
+      clearTimeout(starTimer);
+      starTimer = setTimeout(() => stars.forEach(star => star.classList.remove('is-new')), 2400);
+      lastWanted = state.wanted;
+    }
+    hud.dataset.wanted = state.wanted;
+    hud.dataset.health = state.health;
+    hud.dataset.armor = state.armor;
+    hud.dataset.invulnerable = state.invulnerable;
+    describeHud(hud);
+  }
+  function publish() {
+    paint();
+    window.dispatchEvent(new CustomEvent('gta:stats', { detail: snapshot() }));
+  }
+  function hideFeedback() {
+    clearTimeout(feedbackTimer);
+    feedbackAnimation?.cancel();
+    const feedback = document.getElementById('gta-cheat-feedback');
+    if (feedback) feedback.hidden = true;
+  }
+  function flash(description, deactivated) {
+    const feedback = document.getElementById('gta-cheat-feedback');
+    hideFeedback();
+    if (feedback) {
+      const message = deactivated ? 'Cheat deactivated' : 'Cheat activated';
+      feedback.textContent = message;
+      feedback.setAttribute('aria-label', message + '. ' + description);
+      feedback.hidden = false;
+      if (!reducedMotion.matches) feedbackAnimation = feedback.animate([
+        { opacity: 0 }, { opacity: 1, offset: 0.06 },
+        { opacity: 1, offset: 0.88 }, { opacity: 0 },
+      ], { duration: 4000, fill: 'both' });
+      feedbackTimer = setTimeout(hideFeedback, 4000);
+    }
+    tone.currentTime = 0;
+    tone.play().catch(() => {});
+  }
+  const codes = {
+    HESOYAM() {
+      state.money = Math.min(99999999, state.money + 250000);
+      state.health = state.armor = 100;
+      return '$250,000, health and armor';
+    },
+    BAGUVIX() {
+      state.invulnerable = !state.invulnerable;
+      if (state.invulnerable) state.health = 100;
+      return 'Invulnerability ' + (state.invulnerable ? 'on' : 'off');
+    },
+    AEZAKMI() {
+      state.wantedLocked = !state.wantedLocked;
+      if (state.wantedLocked) state.wanted = 0;
+      return 'Never wanted ' + (state.wantedLocked ? 'on' : 'off');
+    },
+    BRINGITON() {
+      state.wantedLocked = false;
+      state.wanted = 6;
+      return 'Six-star wanted level';
+    },
+    ASNAEB() {
+      state.wanted = 0;
+      return 'Wanted level cleared';
+    },
+    OSRBLHH() {
+      state.wantedLocked = false;
+      state.wanted = Math.min(6, state.wanted + 2);
+      return 'Wanted level raised';
+    },
+    ROCKETMAN() {
+      state.jetpack = !state.jetpack;
+      return 'Jetpack ' + (state.jetpack ? 'equipped' : 'removed');
+    },
+    KANGAROO() {
+      state.superJump = !state.superJump;
+      return 'Super jump ' + (state.superJump ? 'on' : 'off');
+    },
+    SPEEDITUP() {
+      state.timeScale = Math.min(4, state.timeScale * 2);
+      return 'Game speed ' + state.timeScale + 'x';
+    },
+    SLOWITDOWN() {
+      state.timeScale = Math.max(0.25, state.timeScale / 2);
+      return 'Game speed ' + state.timeScale + 'x';
+    },
+  };
+  function playing() {
+    const world = document.getElementById('gta-world');
+    return world && !world.hidden && !world.inert && world.querySelector('#gta-scene')?.dataset.ready === 'true' &&
+      !document.querySelector('dialog[open]') && state.health > 0;
+  }
+  function activate(code) {
+    const description = codes[code]();
+    publish();
+    window.dispatchEvent(new CustomEvent('gta:cheat', { detail: { code, state: snapshot() } }));
+    document.getElementById('gta-world')?.dispatchEvent(new Event('gta:exploring'));
+    const toggles = { BAGUVIX: 'invulnerable', AEZAKMI: 'wantedLocked', ROCKETMAN: 'jetpack', KANGAROO: 'superJump' };
+    flash(description, Boolean(toggles[code] && !state[toggles[code]]));
+  }
+  window.GroveCheats = {
+    get state() { return snapshot(); },
+    advanceTime(seconds) {
+      if (Number.isFinite(seconds) && seconds > 0) state.gameMinutes = (state.gameMinutes + seconds) % 1440;
+      paintClock();
+      return state.gameMinutes;
+    },
+    removeJetpack() {
+      if (!state.jetpack) return false;
+      state.jetpack = false;
+      publish();
+      return true;
+    },
+    damage(amount) {
+      if (state.invulnerable || state.health === 0 || !Number.isFinite(amount) || amount <= 0) return;
+      state.health = Math.max(0, state.health - Math.round(amount));
+      publish();
+    },
+    respawn() {
+      state.health = 100;
+      state.armor = state.wanted = 0;
+      state.jetpack = state.wantedLocked = false;
+      publish();
+    },
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.repeat || event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+      event.target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"])') || !playing()) {
+      buffer = '';
+      return;
+    }
+    if (!/^[a-z]$/i.test(event.key)) return;
+    const now = performance.now();
+    if (now - lastLetter > 3000) buffer = '';
+    lastLetter = now;
+    buffer = (buffer + event.key.toUpperCase()).slice(-16);
+    const code = Object.keys(codes).find((key) => buffer.endsWith(key));
+    if (code) { buffer = ''; activate(code); }
+  });
+  window.addEventListener('blur', () => { buffer = ''; });
+  document.addEventListener('gta:mode', () => {
+    buffer = '';
+    hideFeedback();
+    paint();
+  }, true);
+  document.addEventListener('gta:ready', paint, true);
+  paint();
 })();

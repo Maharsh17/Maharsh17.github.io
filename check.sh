@@ -7,7 +7,7 @@ PORT=8899
 FAIL=0
 fail() { echo "FAIL: $*"; FAIL=1; }
 
-PAGES="index.html 404.html projects/index.html experience/index.html blog/index.html \
+PAGES="index.html 404.html projects/index.html experience/index.html writings/index.html blog/index.html \
        map/index.html contact/index.html quit/index.html"
 POSTS=$(ls blog/*/index.html 2>/dev/null | grep -v '^blog/index.html$')
 

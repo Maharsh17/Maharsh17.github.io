@@ -7,7 +7,7 @@
 Stdlib only, on purpose. This runs on a laptop before a git push, not in a
 build pipeline, so a dependency to install is a dependency to remember.
 
-Usage:  python3 scripts/build-blog.py
+Usage:  python3 tools/build-blog.py
 """
 
 import html
@@ -55,7 +55,7 @@ def parse(path):
 def should_publish(meta):
     """Decide whether a parsed post gets built into the site.
 
-    Called once per file in blog/posts/. Returning False skips the post
+    Called once per file in src/posts/. Returning False skips the post
     entirely: no page is written and it never appears on the index.
     """
     # Publish unless the post says otherwise. A missing draft field means the
@@ -166,6 +166,7 @@ HEAD = """<!DOCTYPE html>
 	<link rel="stylesheet" href="%(up)sassets/css/site.css">
 </head>
 <body data-section="brief" class="container site-tall">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header">
 		<h1 class="menu-title">%(heading)s</h1>
 		<div class="menu-subtitle">%(subtitle)s</div>
@@ -180,9 +181,10 @@ FOOT = """	<footer class="menu-footer">
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="%(up)sassets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="%(up)sassets/audio/theme.mp3"></audio>
 	</div>
@@ -219,7 +221,7 @@ def build_post(meta, body):
         "back": "../",
     }
     page = (HEAD % ctx) + (
-        '	<main class="menu-content site-scroll">\n'
+        '	<main id="main-content" tabindex="-1" class="menu-content site-scroll">\n'
         '		<div class="site-prose site-post">\n'
         + md_to_html(body) + "\n"
         '		</div>\n'
@@ -261,7 +263,7 @@ def build_index(posts):
                 '<a href="#">no entries yet</a></li></ul>')
 
     page = (HEAD % ctx) + (
-        '	<main class="menu-content site-scroll">\n'
+        '	<main id="main-content" tabindex="-1" class="menu-content site-scroll">\n'
         '		<div class="site-rows site-measure">' + body + "</div>\n"
         '	</main>\n'
     ) + (FOOT % ctx)

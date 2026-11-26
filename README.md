@@ -1,117 +1,123 @@
 # Maharsh Jani
 
-A personal site built as a playable-looking Grand Theft Auto: San Andreas
-menu. Static HTML, no build step for the site itself, no framework, no
-dependencies to install.
+A personal portfolio inside a playable Grove Street scene. Static HTML and a
+bundled Three.js runtime need no framework, dependency install or build step.
 
-## Run It
+The homepage loads the original CJ artwork, then opens Grove Street with a
+short recruiter introduction and a direct resume link. Explore as CJ or use
+Projects, Experience, Writings, About and Contact in the navigation. Content
+opens over the street, and Return restores the same character and camera.
+Escape closes content. Browser Back and Forward follow section history.
 
-```bash
+Writings links to [Substack](https://substack.com/@janimaharsh) and the local
+technical blog. Project and experience selectors support keyboard arrows,
+Home and End. Each section also has a standalone URL. If WebGL or a scene
+asset fails, the recruiter overview and portfolio links remain available.
+
+## Run locally
+
+```sh
 python3 -m http.server 8899
 ```
 
-Then open <http://localhost:8899>. Any static server works; there is nothing
-to compile.
+Open <http://localhost:8899>. Any static server works.
 
-## Verify It
+## Check the site
 
-```bash
+```sh
 ./check.sh
 ```
 
-Fourteen checks: pages exist, retired pages stay gone, JavaScript parses, JSON
-is valid, every project has a known band, `map/` loads MapLibre, every
-page carries the persistent shell, every link and CSS `url()` resolves, and
-every page returns 200. It has caught real bugs that looked fine in a browser.
+Requires Node.js, Python 3, jq and curl. The checks cover required pages,
+JavaScript syntax, content data, local asset references, persistent audio,
+MapLibre dependencies and HTTP responses. The script uses port 8899 for its
+temporary server and stops it afterward.
 
-Needs `node`, `jq`, `curl` and `python3`.
+Browser verification also covers desktop and touch navigation, reading
+panels, game controls, audio, reduced motion and accessibility.
 
-## Layout
+## Explore Grove Street
 
-Every page is a folder with an `index.html`, so URLs carry no `.html`.
+WASD or arrow keys move CJ. Drag to look, hold Shift to sprint and press Space
+to jump. Touch provides a movement stick and Jump. Walk into a destination,
+press Enter nearby or use its portfolio link.
 
+The bounded playground includes native terrain and building collision. The
+three destinations are 17.32 metres apart. Traffic, combat and interiors are
+not included. Ten PC cheat codes affect the playground and HUD. See
+[the cheat controls](docs/cheats.md) for cash, stars, jumping, flight and speed.
+
+The game clock advances one minute per real second of active play. It pauses
+while reading or when the page is hidden. The sky and lighting follow it.
+The minimap turns with the camera and tracks CJ and the three destinations.
+
+The bottom-right theme control shows playback state and progress. Playback
+starts from a user action and continues across navigation. About's Audio
+section provides volume control. The track is Michael Hunter's San Andreas
+theme, with the original radio artwork used as a visual reference.
+
+## Repository layout
+
+```text
+index.html              Grove Street and recruiter overview
+404.html                Missing-page fallback
+projects/               Project browser
+experience/             Roles and education
+writings/               Substack and technical writing
+blog/                   Generated blog index and articles
+map/                    Personal places map
+contact/                Email and profile links
+quit/                   Original menu easter egg
+
+assets/css/site.css     Site-owned styles
+assets/js/              Navigation, portfolio, audio and game controllers
+assets/data/            Project descriptions, map data and sky colors
+assets/game/            Native game artwork, textures, models and animations
+assets/lib/             Bundled Three.js and its MIT license
+assets/audio/           Theme audio
+assets/vendor/          Third-party menu, notifications and MapLibre
+
+src/posts/              Blog Markdown sources
+tools/build-blog.py     Blog generator
+check.sh                Site verification
+DESIGN.md               Visual and interaction decisions
+docs/cheats.md          Playground cheat reference
 ```
-index.html              /
-404.html
-projects/               /projects
-experience/             /experience
-blog/                   /blog          generated
-blog/<slug>/            /blog/<slug>   generated
-map/                    /map
-contact/                /contact
-quit/                   /quit
 
-assets/
-  css/site.css          the only stylesheet written for this site
-  js/                   runtime, 8 files, no framework
-  data/                 content as JSON, edited by hand
-  game/                 sprites decoded from the game
-  audio/                the theme
-  vendor/               maplibre, menu, notify. Not ours, do not edit.
+Local design screenshots and agent session files are ignored. Asset sources
+and conversion details are in
+[the native asset notes](assets/game/world/SOURCE.md).
 
-src/posts/              blog sources, markdown. Not served as pages.
-tools/build-blog.py     the one build step
-check.sh
-```
+## Edit content
 
-Paths inside `assets/js` and `assets/css` resolve against the file itself,
-never the page, because pages sit at three different depths. A page-relative
-data path would be correct at `/` and wrong at `/projects/` and
-`/blog/<slug>/`.
+Edit project names, descriptions and ordering in `assets/data/overrides.json`.
+Each project uses `research software`, `research work` or `personal` as its
+category. `navLabel` supplies an optional shorter selector label, and `context`
+supplies an optional subtitle. Use `noRepo` or `private` when a public
+repository link should not appear.
 
-## Write A Post
+Experience copy lives in `experience/index.html`. The recruiter introduction
+and About content are in `index.html`. Substack and featured writing links
+are in `writings/index.html`. Personal map locations are in
+`assets/data/places.json`.
 
-```bash
-cp src/posts/TEMPLATE.md src/posts/2026-08-20-some-slug.md
-# edit it, set draft: false
+## Publish a technical post
+
+```sh
+cp src/posts/TEMPLATE.md src/posts/YYYY-MM-DD-title.md
+# Edit the new source and set draft: false.
 python3 tools/build-blog.py
+./check.sh
 ```
 
-The filename's slug becomes the URL: `2026-08-20-some-slug.md` publishes at
-`/blog/some-slug/`. Front matter takes `title`, `date`, `summary` and
-`draft`. A post with `draft: true` is skipped; a missing `draft` publishes.
+The filename supplies the URL slug. Front matter supports `title`, `date`,
+`summary` and `draft`. A post with `draft: true` is skipped. Edit Markdown
+sources and the generator rather than generated files under `blog/`.
 
-The generator handles a small markdown subset: headings, lists, links, bold,
-italic, inline code, fenced code blocks, blockquotes and rules. Standard
-library only.
+## Hosting and licenses
 
-## Edit Content
+The site is served by GitHub Pages. `.nojekyll` preserves the static files and
+`CNAME` keeps the custom domain. Keep both files when deploying.
 
-Everything the site says about itself lives in `assets/data/`, not in markup.
-
-| File | Holds |
-|---|---|
-| `assets/data/overrides.json` | Projects: band, order, name, one-liner, blurb |
-| `assets/data/places.json` | Map markers: name, detail, coordinates, radar sprite |
-| `assets/data/vehicles.json` | The garage line in each project's tooltip |
-| `assets/data/timecyc.json` | Eight sky keyframes from the game's `timecyc.dat` |
-
-To add a project, add an entry to `overrides.json` with a `category` of
-`research work`, `research software` or `personal`. Set `"noRepo": true` if
-there is no repository, or `"private": true` if there is one but it is not
-public; either way the row renders as plain text rather than a link that
-would 404.
-
-## How A Few Things Work
-
-**Navigation.** `assets/js/nav.js` intercepts internal links and swaps page content
-into the live document instead of loading a new one. Chrome refuses
-`audio.play()` on a fresh document, so this is the only way the music can
-survive a page change. The pages are still real files: every URL works typed
-in, shared, or with JavaScript off, and any failure falls back to a normal
-navigation. One attribute decides what survives a swap, `data-keep`.
-
-**The sky.** `assets/js/sky.js` interpolates the game's own EXTRASUNNY_LA colour
-keyframes by your local hour, so the strip across the top of every page warms
-at sunset and goes near-black at midnight.
-
-**Cheats.** Thirteen real San Andreas codes work anywhere on the site. Nothing
-advertises them.
-
-## Licensing
-
-Not one license. See `NOTICE.md`. Two vendored dependencies ship no license
-at all, which matters if this is ever redistributed.
-
-Game textures are Rockstar Games' and are used here for a personal fan
-project.
+Original site code uses AGPL-3.0. Third-party code and game content have their
+own terms. See [NOTICE.md](NOTICE.md) for attribution and license boundaries.

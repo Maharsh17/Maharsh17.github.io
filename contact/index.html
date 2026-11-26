@@ -13,18 +13,14 @@
 	<link rel="stylesheet" href="../assets/vendor/notify/css/gtasa-notification.min.css">
 	<link rel="stylesheet" href="../assets/css/site.css">
 </head>
-<body data-section="options" class="container">
+<body data-section="options" class="container portfolio-page">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
 	<header class="menu-header">
 		<h1 class="menu-title">Contact</h1>
 		<div style="background-image: url('../assets/vendor/menu/images/back3.png');" class="menu-image"></div>
 	</header>
-	<main class="menu-content">
-		<ul class="menu-container menu-container--options">
-			<li class="menu-option"><a href="mailto:majani2@illinois.edu">email</a></li>
-			<li class="menu-option"><a href="https://www.linkedin.com/in/janimaharsh/" target="_blank" rel="noopener">linkedin</a></li>
-			<li class="menu-option"><a href="https://github.com/Maharsh17" target="_blank" rel="noopener">github</a></li>
-			<li class="menu-option"><a href="https://www.janimaharsh.com" target="_blank" rel="noopener">website</a></li>
-		</ul>
+	<main id="main-content" tabindex="-1" class="menu-content portfolio-content">
+		<div class="portfolio-contact"><a href="mailto:majani2@illinois.edu"><span>Email</span>majani2@illinois.edu</a><a href="https://www.linkedin.com/in/janimaharsh/" target="_blank" rel="noopener"><span>LinkedIn</span>janimaharsh</a><a href="https://github.com/Maharsh17" target="_blank" rel="noopener"><span>GitHub</span>Maharsh17</a></div>
 	</main>
 	<footer class="menu-footer">
 		<span class="menu-option menu-option--back"><a href="../">back</a></span>
@@ -33,9 +29,10 @@
 		<div id="player" class="site-player">
 			<button type="button" class="site-player-play" aria-label="Play theme">
 				<img class="site-player-art" src="../assets/game/fronten1/radio_bounce.png" alt="">
-				<span class="site-player-glyph">&#9654;</span>
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
 			</button>
-			<span class="site-player-bar"><span class="site-player-fill"></span></span>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
 		</div>
 		<audio id="theme" preload="metadata" loop src="../assets/audio/theme.mp3"></audio>
 	</div>

@@ -1,4 +1,4 @@
-/* New styling only. Never edit anything under assets/. */
+/* Site-owned styling. Vendored files under assets/vendor stay untouched. */
 
 /* Home page title. Keeps the recreation's Beckett face and colour, scaled up
    from the stock 4.5rem, with a headline underneath so the landing page says
@@ -24,8 +24,8 @@
 
 .site-prose {
 	font-family: Futura, Arial, Helvetica, sans-serif;
-	font-size: 15px;
-	line-height: 1.6;
+	font-size: 1rem;
+	line-height: 1.75;
 	color: #d9dcd9;
 	text-transform: none;
 	letter-spacing: 0.2px;
@@ -152,13 +152,13 @@
 	font-size: 14px;
 	letter-spacing: .3px;
 	text-transform: none;
-	color: rgba(217, 220, 217, .58);
+	color: #a7b5c5;
 	text-shadow: none;
 }
 
 /* Rows with no repo behind them are plain text, so they carry the colour the
    anchor would have given them and skip the pointer cursor. */
-.site-row-static { color: rgb(74, 90, 107); }
+.site-row-static { color: #a7b5c5; }
 
 /* Content-heavy pages. The recreation's 0.8 / 1.6 / 0.6 row split spends 27%
    of the viewport on a two-line header and leaves the content area shorter
@@ -187,11 +187,11 @@
 
 .site-role-meta {
 	font-family: Futura, Arial, sans-serif;
-	font-size: 12px;
-	letter-spacing: 1px;
-	text-transform: uppercase;
-	color: rgba(217, 220, 217, .62);
-	white-space: nowrap;
+	font-size: .875rem;
+	line-height: 1.6;
+	letter-spacing: .4px;
+	text-transform: none;
+	color: #a7b5c5;
 }
 
 .site-prose .site-role ul { margin-bottom: 0; }
@@ -282,7 +282,7 @@
 	color: #8b0000;
 	text-transform: uppercase;
 	letter-spacing: 4px;
-	text-shadow: 0 0 40px rgba(191, 36, 42, 0.55);
+	text-shadow: 0 4px 12px rgba(0, 0, 0, .6);
 }
 
 .site-wasted-sub {
@@ -482,85 +482,58 @@ body::before {
 /* The compact attribution toggle is the same baked-in dark SVG problem. */
 .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
-/* Main-menu music player. Art only: no track name, no duration.
-   radio_TPLAYER is SA's own Track Player sprite. Nothing autoplays.
-   Single authoritative block: earlier edits left duplicate rules later in the
-   file that silently won the cascade and shrank this to 44px. */
-/* The player lives in #shell now, which survives every navigation so the
-   track is never torn down. Controls still belong to the main menu only, so
-   everywhere else it is hidden rather than absent: the audio keeps playing
-   behind whatever page you are on. */
+/* The same compact player stays reachable throughout the site. */
 .site-player {
 	position: fixed;
-	left: 28px;
-	bottom: 28px;
+	left: var(--page-gutter);
+	bottom: 22px;
 	z-index: 20;
-	width: 112px;
-	display: none;
+	width: 164px;
 }
-
-body[data-section="main"] .site-player { display: block; }
 
 .site-player-play {
-	display: block;
-	position: relative;
-	width: 112px;
-	height: 112px;
-	box-sizing: border-box;
-	padding: 0;
-	margin: 0;
-	line-height: 0;
-	background: transparent;
-	border: 0;
-	cursor: inherit;
-	overflow: hidden;
-}
-
-.site-player-art {
-	display: block;
-	width: 110px;
-	height: 110px;
-	image-rendering: pixelated;
-	opacity: .85;
-	transition: opacity .15s ease;
-}
-
-.site-player-play:hover .site-player-art { opacity: 1; }
-
-.site-player-glyph {
-	position: absolute;
-	inset: 0;
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	font-size: 26px;
-	line-height: 1;
-	color: #fff;
-	background: rgba(0, 0, 0, .45);
-	text-shadow: 0 2px 6px #000;
-	opacity: 0;
-	transition: opacity .15s ease;
+	gap: 12px;
+	position: relative;
+	min-height: 44px;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: #000;
+	color: var(--site-text);
+	cursor: pointer;
+	text-align: left;
 }
 
-.site-player-play:hover .site-player-glyph { opacity: 1; }
-
+.site-player-art { width: 44px; height: 44px; image-rendering: pixelated; }
+.site-player-label { font: .875rem Futura, Arial, sans-serif; }
+.site-player-track,.site-player-progress { display:none; }
+.site-player-glyph svg { width:22px; height:22px; fill:currentColor; }
+.site-player-glyph {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 44px;
+	height: 44px;
+	display: grid;
+	place-items: center;
+	background: rgba(0, 0, 0, .55);
+	color: #fff;
+	font-size: 18px;
+}
+.site-player-play:hover .site-player-label { color: var(--site-gold); }
+.site-player-play:disabled { opacity: .6; cursor: default; }
 .site-player-bar {
 	display: block;
-	width: 112px;
-	box-sizing: border-box;
-	margin-top: 7px;
-	height: 5px;
-	background: rgba(255, 255, 255, .14);
-	border: 1px solid rgba(0, 0, 0, .8);
-	cursor: inherit;
+	width: 100%;
+	height: 24px;
+	margin: 2px 0 0;
+	padding: 0;
+	accent-color: var(--site-gold);
+	cursor: pointer;
 }
-
-.site-player-fill {
-	display: block;
-	height: 100%;
-	width: 0;
-	background: rgb(194, 162, 43);
-}
+.site-player-bar:disabled { opacity: .4; cursor: default; }
 
 /* --- Corner art collision guard -------------------------------------------
    .menu-image is a 512x512 panel pinned to the viewport's top-right corner and
@@ -664,3 +637,582 @@ body[data-section="main"] .site-player { display: block; }
 }
 
 .site-wcard { background: rgba(0, 0, 0, .88); }
+
+/* Shared menu finish: the original game's blue, gold, lettering, and artwork. */
+:root {
+	color-scheme: dark;
+	--site-blue: #accbf1;
+	--site-gold: #d3b54f;
+	--site-text: #d9dcd9;
+	--site-muted: #a7b5c5;
+	--page-gutter: clamp(24px, 4vw, 64px);
+}
+
+* { box-sizing: border-box; }
+::selection { background: var(--site-gold); color: #000; }
+html { scrollbar-color: #627589 #10161c; scrollbar-width: thin; }
+a { text-underline-offset: 4px; }
+a, button, summary, input { -webkit-tap-highlight-color: rgba(172, 203, 241, .2); }
+:focus-visible { outline: 2px solid var(--site-gold); outline-offset: 5px; }
+main:focus { outline: none; }
+
+.site-skip-link {
+	position: fixed;
+	top: 12px;
+	left: var(--page-gutter);
+	z-index: 10000;
+	padding: 12px 16px;
+	background: var(--site-gold);
+	color: #000;
+	font: 1rem Futura, Arial, sans-serif;
+	transform: translateY(-180%);
+}
+.site-skip-link:focus { transform: translateY(0); }
+
+.container {
+	width: 100%;
+	line-height: 1.5;
+	height: 100vh;
+	height: 100dvh;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: clamp(160px, 26vh, 230px) minmax(0, 1fr) 108px;
+}
+.container--map { grid-template-rows: 24px minmax(0, 1fr) 108px; }
+.menu-content { min-width: 0; min-height: 0; }
+.menu-title { padding-left: var(--page-gutter); text-wrap: balance; }
+.menu-subtitle {
+	padding-left: var(--page-gutter);
+	margin-top: 12px;
+	font-size: 1rem;
+	line-height: 1.5;
+	letter-spacing: 0;
+	color: var(--site-muted);
+}
+.site-logo-sub { color: var(--site-gold); font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.site-scroll { padding: 0 var(--page-gutter) 24px; overscroll-behavior: contain; }
+.site-prose { color: var(--site-text); }
+.site-prose h2 { line-height: 1.45; }
+.site-prose li { margin-bottom: 10px; }
+.site-prose a { color: var(--site-gold); }
+.site-prose a:hover { color: #fff; }
+.site-role { margin-bottom: 36px; }
+.site-role-head { gap: 8px 16px; padding-bottom: 12px; margin-bottom: 12px; }
+.site-role-meta { overflow-wrap: anywhere; }
+.site-post { max-width: min(70ch, var(--measure)); }
+.site-post p { margin-bottom: 20px; }
+.site-post code { font-size: .875rem; }
+
+.menu-option { transform: none; color: var(--site-muted); }
+.menu-option > a { color: var(--site-muted); }
+.menu-option > a:hover,
+.menu-option > a:focus-visible { color: var(--site-blue); }
+.menu-option > a:hover::before { content: none; }
+.menu-option > a { display: inline-block; min-height: 44px; padding-block: 8px; }
+
+
+.site-band { margin-top: 32px; margin-bottom: 12px; color: var(--site-gold); }
+.site-rows .menu-option--datagame { text-shadow: none; letter-spacing: .4px; margin-block: 0; }
+.site-rows .menu-option--datagame > a { width: 100%; padding-block: 16px; }
+.site-project { border-bottom: 1px solid #26313c; }
+.site-project summary {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto;
+	align-items: start;
+	gap: 16px;
+	padding: 16px 0;
+	list-style: none;
+	cursor: pointer;
+}
+.site-project summary::-webkit-details-marker { display: none; }
+.site-project summary:hover,
+.site-project details[open] summary { color: var(--site-gold); }
+.site-project .menu-option--datagame-left { width: auto; font-size: 1.125rem; line-height: 1.5; color: var(--site-blue); }
+.site-project .menu-option--datagame-right { width: auto; font-size: .875rem; line-height: 1.65; color: var(--site-muted); }
+.site-project-toggle { font: .75rem/2 Futura, Arial, sans-serif; color: var(--site-gold); text-transform: none; }
+.site-project-toggle span + span { display: none; }
+.site-project details[open] .site-project-toggle span:first-child { display: none; }
+.site-project details[open] .site-project-toggle span + span { display: inline; }
+.site-project-detail { max-width: 65ch; padding: 0 0 16px; letter-spacing: 0; }
+.site-project-detail p { margin-bottom: 12px; }
+.site-project-detail .site-project-garage { color: var(--site-muted); font-size: .875rem; margin-bottom: 0; }
+
+.menu-footer-message { height: auto; padding: 14px var(--page-gutter) 0 calc(var(--page-gutter) + 184px); color: var(--site-muted); font-size: .875rem; letter-spacing: 0; }
+.menu-option--back,
+.menu-option--back-left { right: var(--page-gutter); left: auto; bottom: 24px; margin: 0; font-size: 1.5rem; }
+.menu-option--back > a,
+.menu-option--back-left > a { padding: 10px 12px; margin: 0 -12px; }
+.menu-map--message { right: var(--page-gutter); bottom: 68px; font-size: .875rem; text-align: right; color: var(--site-muted); }
+.site-map-frame { min-height: 0; }
+
+@media (min-width: 821px) {
+	body[data-section="main"] .menu-image { display: block; }
+}
+
+@media (max-width: 820px) {
+	:root { --corner-gap: 0px; --measure: 100%; }
+	.container { grid-template-rows: auto minmax(0, 1fr) 108px; }
+	.container--map { grid-template-rows: 20px minmax(0, 1fr) 108px; }
+	.menu-header { height: auto; padding: 32px 0 24px; }
+	.menu-title { font-size: clamp(2.75rem, 10vw, 4.5rem); max-width: 100%; padding-right: var(--page-gutter); }
+	.site-logo { font-size: clamp(3.5rem, 11vw, 5.5rem); }
+	.menu-subtitle { padding-right: var(--page-gutter); margin-top: 8px; font-size: .875rem; }
+	.site-logo-sub { max-width: 42ch; line-height: 1.65; }
+	body[data-section="main"] { grid-template-rows: 200px minmax(0, 1fr) 104px; }
+	body[data-section="main"] .menu-header { padding-top: 24px; padding-bottom: 16px; }
+	body[data-section="main"] .menu-image { display: block; width: min(56vw, 300px); height: auto; top: 170px; opacity: .6; }
+	body[data-section="main"] .site-logo { font-size: clamp(48px, 15vw, 80px); }
+	body[data-section="main"] .site-logo-sub { font-size: 11px; max-width: 48ch; }
+	body[data-section="main"] .menu-title,
+	body[data-section="main"] .menu-subtitle { position: relative; z-index: 1; }
+	.site-home-nav { width: 100%; }
+	.site-home-menu .menu-option { transform: scaleX(1.65); font-size: clamp(20px, 5.64vw, 28px); }
+	.site-menu-hint { left: calc(var(--page-gutter) + 80px); max-width: calc(100% - var(--page-gutter) * 2 - 80px); font-size: 11px; }
+	body[data-section="main"] .gtasa-notification-container { bottom: 104px !important; right: 24px; width: calc(100% - 104px); pointer-events: none; }
+	body[data-section="main"] .gtasa-notification { font-size: 11px; line-height: 1.4; letter-spacing: .3px; margin: 0; padding: 8px; }
+	.menu-content:not(.site-map) { overflow-y: auto; }
+
+	.site-keyboard-hint { display: none; }
+	.site-project summary { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+	.site-project .menu-option--datagame-right { grid-column: 1; grid-row: 2; }
+	.site-project-toggle { grid-column: 2; grid-row: 1; }
+	.menu-container--options { width: 100%; height: auto; }
+	.site-rows .menu-option--datagame > a { display: flex; flex-direction: column; gap: 8px; }
+	.site-rows .menu-option--datagame-left,
+	.site-rows .menu-option--datagame-right { width: 100%; }
+	.site-map { padding-inline: var(--page-gutter); }
+}
+
+@media (max-height: 620px) and (min-width: 821px) {
+	.container:not(.container--map) { grid-template-rows: 135px minmax(0, 1fr) 94px; }
+	.site-logo { font-size: 4rem; }
+	.menu-content:not(.site-map) { overflow-y: auto; }
+}
+
+@media (max-height: 650px) {
+	body[data-section="main"] { grid-template-rows: 120px minmax(0, 1fr) 72px; }
+	body[data-section="main"] .site-logo { font-size: 3.5rem; }
+	body[data-section="main"] .site-logo-sub { font-size: .75rem; }
+	body[data-section="main"] .menu-image { top: 110px; width: min(36vw, 260px); opacity: .45; }
+	body[data-section="main"] .site-home-nav { min-height: 324px; }
+	.site-home-menu { gap: 0; }
+	.site-home-menu .menu-option { font-size: 1.25rem; }
+	body[data-section="main"] .site-player-art,
+	body[data-section="main"] .site-player-play,
+	body[data-section="main"] .site-player-glyph { width: 40px; height: 40px; }
+	body[data-section="main"] .site-player-bar { width: 40px; }
+	body[data-section="main"] .site-player { bottom: 8px; }
+}
+
+@media (max-width: 360px) {
+	.site-home-menu .menu-option { font-size: 18px; transform: scaleX(1.6); }
+	.site-home-menu .menu-option.is-selected > a::before { left: -19px; width: 12px; background-size: 12px 36px; }
+}
+@media (max-height: 650px) and (max-width: 820px) {
+	body[data-section="main"] .gtasa-notification-container { bottom: 72px !important; }
+}
+/* Original PC reference: the world and frontend are distinct screens. */
+body[data-section="main"] { display:block; position:relative; width:100%; height:100vh; height:100dvh; min-height:0; overflow:hidden; background:#000; color:#fff; --page-gutter:clamp(22px,4vw,64px); }
+body[data-section="main"]::before { display:none; }
+.gta-home,.gta-world { position:relative; width:100%; height:100%; min-height:0; }
+.gta-home [hidden] { display:none !important; }
+.gta-world { overflow:hidden; background:#10120f; }
+.gta-street { position:absolute; inset:0; background:url('../game/screens/grove-street.jpg') center / cover no-repeat; }
+/* The street owns the middle of the screen. HUD and footer reserve their space. */
+.gta-world { isolation:isolate; --dock-edge:24px; --dock-height:150px; --world-edge:4%; }
+.gta-world::after { content:""; position:absolute; z-index:1; inset:auto 0 0; height:230px; background:linear-gradient(0deg,#0009,transparent); pointer-events:none; }
+.gta-help { position:absolute; z-index:5; top:4%; left:var(--world-edge); width:370px; max-width:calc(100% - 270px); font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
+.gta-help h1 { margin:0; font:900 44px/1.1 'Pricedown Bl',sans-serif; color:#fff; transition:font-size 500ms cubic-bezier(.16,1,.3,1); }
+.gta-help p { margin:0; }
+.gta-arrival-frame { display:grid; grid-template-rows:1fr; opacity:1; transition:opacity 320ms ease-out,grid-template-rows 550ms cubic-bezier(.16,1,.3,1),visibility 550ms; }
+.gta-arrival { min-height:0; overflow:hidden; color:#fff; }
+.gta-arrival-copy { margin-top:18px; padding:14px 18px; background:#000d; }
+.gta-arrival-intro { font-size:18px; line-height:1.45; text-wrap:balance; }
+.gta-arrival .gta-identity { margin-top:10px; color:#eee7cf; font-size:12px; }
+.gta-world-links { display:flex; gap:6px; margin-top:8px; }
+.gta-world-links a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 12px; background:#000d; color:#fff; font:700 13px/1.5 Futura,Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; }
+.gta-world-links small { font-size:12px; color:#eee7cf; }
+.gta-world-links a:hover { color:#e9dc9a; }
+.gta-world-links a:focus-visible { outline:2px solid #accbf1; outline-offset:3px; }
+.gta-world.is-exploring .gta-arrival-frame { grid-template-rows:0fr; opacity:0; visibility:hidden; }
+.gta-world.is-exploring .gta-help h1 { font-size:27px; }
+.gta-game-hud { position:absolute; z-index:5; top:4%; right:var(--world-edge); display:flex; align-items:flex-start; gap:11px; filter:drop-shadow(1px 3px 1px #000); }
+.gta-game-hud > img { width:69px; height:69px; image-rendering:pixelated; }
+.gta-game-hud > div { display:flex; flex-direction:column; align-items:flex-end; }
+.gta-game-hud #gta-clock { font:400 clamp(28px,2.8vw,44px)/.9 'Pricedown Bl',sans-serif; color:#ddd; letter-spacing:1px; -webkit-text-stroke:1px #111; paint-order:stroke fill; }
+.gta-health { width:112px; height:11px; border:3px solid #101010; background:#321516; margin-top:17px; box-shadow:0 1px 1px #000; }
+.gta-health::before { content:""; display:block; width:var(--health,100%); height:100%; background:#b6262a; }
+.gta-armor { width:112px; height:9px; border:3px solid #101010; background:#112731; margin-top:8px; }
+.gta-armor::before { content:""; display:block; width:var(--armor,0%); height:100%; background:#a5c6d6; }
+.gta-armor:not([hidden]) + .gta-health { margin-top:4px; }
+.gta-game-hud .gta-money { font:400 35px/1.1 'Pricedown Bl',sans-serif; letter-spacing:1px; color:#508144; -webkit-text-stroke:3px #101b0c; paint-order:stroke fill; margin-left:-60px; }
+.gta-wanted { display:flex; flex-direction:row-reverse; gap:4px; width:152px; height:22px; margin-top:7px; filter:drop-shadow(1px 0 0 #000) drop-shadow(-1px 0 0 #000) drop-shadow(0 1px 0 #000) drop-shadow(0 -1px 0 #000); }
+.gta-star { display:block; flex:0 0 22px; height:22px; background:#292a24; mask:url('../game/hud/wanted-star.webp') center/contain no-repeat; }
+.gta-star.is-lit { background:#e1d4ad; }
+.gta-star.is-new { animation:wanted-gained 600ms step-end 4; }
+@keyframes wanted-gained { 0%,100% { opacity:1; } 50% { opacity:.25; } }
+@media (prefers-reduced-motion:reduce) { .gta-star.is-new { animation:none; } }
+.gta-cheat-feedback { position:absolute; z-index:8; top:150px; left:var(--world-edge); width:max-content; max-width:300px; margin:0; padding:12px 16px; background:#000d; color:#fff; font:700 16px/1.4 Futura,Arial,sans-serif; }
+.gta-wasted { position:absolute; z-index:8; top:42%; left:0; right:0; margin:0; color:#df4b4f; font:900 clamp(64px,8vw,110px)/1 'Pricedown Bl',sans-serif; text-align:center; text-shadow:3px 3px 0 #000,-1px -1px 0 #000; }
+.gta-world.is-wasted .gta-scene { filter:grayscale(1); }
+body.grove-panel-open .gta-wasted { visibility:hidden; }
+.gta-missions { position:absolute; z-index:3; inset:0; pointer-events:none; }
+.gta-mission { position:absolute; left:var(--x); top:var(--y); display:flex; align-items:center; flex-direction:column; min-width:120px; min-height:100px; transform:translate(-50%,-50%); text-decoration:none; color:#fff; pointer-events:auto; cursor:url('../vendor/menu/images/mouse.png'),pointer; }
+.gta-marker { position:relative; display:grid; place-items:center; width:52px; height:58px; border-radius:50% / 12%; background:linear-gradient(0deg,color-mix(in srgb,var(--marker) 52%,transparent),color-mix(in srgb,var(--marker) 8%,transparent)); border-bottom:2px solid var(--marker); border-top:1px solid color-mix(in srgb,var(--marker) 60%,transparent); box-shadow:0 4px 18px #0003; }
+.gta-marker > img { width:25px; height:25px; image-rendering:pixelated; filter:drop-shadow(1px 2px 0 #000); }
+.gta-mission-name { font:400 clamp(19px,1.7vw,26px)/1.2 'Pricedown Bl',sans-serif; color:#eee8ce; text-shadow:2px 2px 1px #000,-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000; padding:8px 8px 5px; white-space:nowrap; }
+.gta-mission:hover .gta-mission-name,.gta-mission.is-active .gta-mission-name,.gta-mission:focus-visible .gta-mission-name { color:#e6ce63; }
+.gta-mission.is-active .gta-marker::after { content:""; position:absolute; width:13px; height:10px; left:calc(50% - 6px); top:-17px; background:#edda78; clip-path:polygon(0 0,100% 0,50% 100%); animation:gta-checkpoint 1.4s ease-in-out infinite alternate; }
+@keyframes gta-checkpoint { to { transform:translateY(4px); } }
+.gta-mission.is-near .gta-marker { border-color:#fff3b4; background:linear-gradient(0deg,#efd46c99,#efd46c22); }
+.gta-mission:focus-visible { outline:2px solid #fff0a5; outline-offset:6px; }
+.gta-world-footer { position:absolute; z-index:5; bottom:var(--dock-edge); left:var(--world-edge); right:var(--world-edge); display:grid; grid-template-columns:140px minmax(0,1fr) 154px; align-items:end; gap:32px; pointer-events:none; }
+.gta-world-footer a,.gta-world-footer button { pointer-events:auto; }
+.gta-radar-cluster { display:flex; flex-direction:column; align-items:center; gap:9px; width:140px; }
+.gta-radar { position:relative; display:block; width:132px; height:132px; border:6px solid #080b05; border-radius:50%; background:#496d3d; box-shadow:0 0 0 2px #b8bca3,0 3px 5px #0006; touch-action:none; }
+.gta-radar-face { position:absolute; inset:0; overflow:hidden; border-radius:50%; background:url('../game/fronten2/map.png') 47% 72% / 480% no-repeat; }
+.gta-radar-center { position:absolute; width:18px; height:18px; left:50%; top:50%; transform:translate(-50%,-50%); }
+.gta-radar-house { position:absolute; width:18px; height:18px; left:70%; top:22%; }
+.gta-radar-north { position:absolute; width:16px; height:16px; left:50%; top:0; transform:translate(-50%,-50%); image-rendering:pixelated; }
+.gta-radar-caption { display:none; }
+.gta-radar[href]:hover,.gta-radar[href]:focus-visible { outline:2px solid #f3e4a4; outline-offset:7px; }
+.gta-area { position:static; color:#e9e4c7; font:400 24px/1 Beckett,serif; text-shadow:2px 3px 1px #000,-1px -1px 1px #000; white-space:nowrap; }
+.gta-mission-context { justify-self:center; align-self:end; margin-bottom:5px; text-align:center; max-width:52ch; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
+#gta-action-prompt { margin:0 0 6px; font:400 24px/1.2 'Pricedown Bl',sans-serif; color:#e9dc9a; }
+.gta-subtitle { position:static; margin:0; color:#fff; font:13px/1.5 Futura,Arial,sans-serif; }
+body[data-section="main"] .site-player { position:fixed; left:auto; right:4%; bottom:24px; width:212px; z-index:4; }
+body[data-section="main"] .site-player-play { width:100%; min-height:64px; padding:10px; gap:10px; background:#000c; transition:background 150ms ease; }
+body[data-section="main"] .site-player-art { width:40px; height:40px; object-fit:contain; image-rendering:auto; }
+body[data-section="main"] .site-player-glyph { position:static; flex:none; width:22px; height:24px; background:transparent; opacity:1; }
+body[data-section="main"] .site-player-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:3px; }
+body[data-section="main"] .site-player-track { display:block; color:#fff; font:700 13px/1.3 Futura,Arial,sans-serif; white-space:nowrap; }
+body[data-section="main"] .site-player-label { position:static; width:auto; height:auto; overflow:visible; clip-path:none; color:#e3e1d6; font:700 12px/1.4 Futura,Arial,sans-serif; }
+body[data-section="main"] .site-player-progress { display:block; position:absolute; left:10px; right:10px; bottom:0; height:2px; overflow:hidden; background:#ffffff26; }
+body[data-section="main"] .site-player-progress > span { display:block; height:100%; background:#64b9d7; transform:scaleX(var(--play-progress,0)); transform-origin:left; }
+body[data-section="main"] .site-player-play:hover { background:#000e; }
+body[data-section="main"] .site-player-play:hover .site-player-label,body[data-section="main"] .site-player.is-playing .site-player-label { color:#99d2e9; }
+body[data-section="main"] .site-player-play:focus-visible { outline:2px solid #99d2e9; outline-offset:4px; }
+body[data-section="main"] .site-player-bar { display:none; }
+body[data-section="main"].gta-menu-open .site-player { display:none; }
+body[data-section="main"] .gtasa-notification-container { position:fixed; top:24%; bottom:auto !important; left:4%; right:auto; width:290px; z-index:3; pointer-events:none; }
+body[data-section="main"] .gtasa-notification { background:#000b; color:#ddd; font-size:12px; line-height:1.5; letter-spacing:0; margin:0; padding:12px 18px; }
+body[data-section="main"].gta-menu-open .gtasa-notification-container { display:none; }
+@media (max-width:820px) {
+ .gta-world { --world-edge:18px; --dock-edge:18px; --dock-height:145px; }
+ .gta-help { top:22px; width:min(320px,calc(100% - 36px)); max-width:none; }
+ .gta-help h1 { max-width:calc(100vw - 180px); font-size:clamp(24px,6.9vw,36px); white-space:nowrap; }
+ .gta-arrival-copy { margin-top:56px; width:min(286px,100%); padding:12px 14px; }
+ .gta-arrival-intro { font-size:16px; }
+ .gta-world.is-exploring .gta-help h1 { font-size:clamp(20px,5.3vw,27px); }
+ .gta-identity { font-size:12px; line-height:1.45; }
+ .gta-identity span { display:block; }
+ .gta-game-hud { top:18px; right:18px; gap:6px; }
+ .gta-game-hud > img { width:36px; height:36px; } .gta-game-hud #gta-clock { font-size:27px; }
+ .gta-game-hud .gta-money { font-size:21px; } .gta-health { width:77px; height:9px; margin-top:9px; border-width:2px; }
+ .gta-armor { width:77px; height:8px; border-width:2px; margin-top:6px; }
+ .gta-cheat-feedback { top:125px; max-width:calc(100% - 36px); font-size:13px; }
+ .gta-wanted { width:110px; height:15px; gap:4px; }
+ .gta-star { flex-basis:15px; height:15px; }
+ .gta-street { background-position:55% center; }
+ .gta-missions { top:clamp(170px,27vh,230px); bottom:160px; left:18px; right:18px; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(3,minmax(0,1fr)); justify-items:center; align-items:center; }
+ .gta-mission { position:relative; top:auto; left:auto; transform:none; min-width:105px; min-height:75px; }
+ .gta-mission:last-child { grid-column:1 / -1; }
+ .gta-marker { width:38px; height:42px; } .gta-marker > img { width:22px; height:22px; }
+ .gta-mission-name { font-size:21px; padding-top:7px; }
+ .gta-world-footer { grid-template-columns:100px minmax(0,1fr); gap:12px 16px; align-items:end; }
+ .gta-radar-cluster { grid-column:1; grid-row:1 / 3; width:100px; gap:10px; }
+ .gta-radar { width:94px; height:94px; border-width:5px; }
+ .gta-radar-center { width:14px; height:14px; } .gta-radar-house { width:15px; height:15px; }
+ .gta-radar-north { width:14px; height:14px; }
+ .gta-area { font-size:18px; }
+ .gta-mission-context { grid-column:2; grid-row:1; justify-self:start; align-self:start; margin:0; text-align:left; }
+ #gta-action-prompt { font-size:19px; margin-bottom:3px; }
+ .gta-subtitle { font-size:12px; line-height:1.45; }
+ body[data-section="main"] .site-player { left:auto; right:18px; bottom:82px; width:194px; }
+ body[data-section="main"] .site-player-play { min-height:56px; padding:8px; gap:8px; }
+ body[data-section="main"] .site-player-art { width:36px; height:36px; }
+ body[data-section="main"] .site-player-track { font-size:12px; }
+ body[data-section="main"] .site-player-label { font-size:11px; }
+ body[data-section="main"] .gtasa-notification-container { top:24%; left:18px; width:230px; }
+}
+@media (max-width:360px) {
+ .gta-help h1 { font-size:22px; }
+ .gta-game-hud { transform:scale(.85); transform-origin:top right; }
+ .gta-identity { font-size:12px; }
+ .gta-mission-name { font-size:19px; }
+}
+@media (max-height:500px) and (min-width:601px) {
+ .gta-help { top:16px; width:290px; }
+ .gta-help h1 { font-size:28px; } .gta-arrival-copy { margin-top:10px; padding:8px 12px; } .gta-arrival-intro { font-size:14px; } .gta-arrival .gta-identity { margin-top:5px; } .gta-game-hud { top:16px; transform:scale(.75); transform-origin:top right; }
+ .gta-missions { inset:135px 10% 124px; display:flex; justify-content:space-between; align-items:center; }
+ .gta-mission { position:relative; top:auto; left:auto; transform:none; min-width:95px; min-height:62px; }
+ .gta-marker { width:30px; height:34px; } .gta-marker > img { width:20px; height:20px; } .gta-mission-name { font-size:18px; }
+ .gta-radar { width:82px; height:82px; } .gta-area { font-size:18px; }
+ .gta-radar-cluster { width:90px; gap:5px; }
+ .gta-world-footer { grid-template-columns:90px minmax(0,1fr) 154px; }
+ .gta-mission-context { grid-column:auto; grid-row:auto; text-align:center; justify-self:center; }
+ body[data-section="main"] .site-player { left:auto; right:4%; bottom:24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* The 3D canvas replaces the still only after the world is ready. */
+.gta-scene { position:absolute; inset:0; width:100%; height:100%; z-index:1; touch-action:none; }
+.gta-world:not(.is-3d) .gta-scene { opacity:0; pointer-events:none; }
+.gta-world.is-3d .gta-street { visibility:hidden; }
+.gta-world.is-3d .gta-mission { display:none; transform:translate(-50%,-100%); transition:none; }
+.gta-world.is-3d .gta-mission.is-in-view { display:flex; }
+.gta-world.is-3d .gta-mission .gta-marker { display:none; }
+.gta-world.is-3d .gta-mission-name { font-size:clamp(15px,1.7vw,24px); }
+.gta-world.is-3d [data-mission="projects"] .gta-mission-name { font-size:clamp(20px,2vw,28px); color:#e9dc9a; }
+.gta-world.is-3d .gta-mission::before,.gta-world.is-3d .gta-mission::after { display:none; }
+.gta-world.is-3d .gta-missions { pointer-events:none; }
+.gta-world.is-3d .gta-mission { pointer-events:auto; }
+.gta-touch-controls { display:none; }
+@media (pointer:coarse) {
+ .gta-touch-controls { display:flex; position:absolute; left:22px; right:22px; bottom:210px; justify-content:space-between; align-items:center; z-index:5; pointer-events:none; }
+ .gta-touch-stick { width:100px; height:100px; border:2px solid #ffffff60; border-radius:50%; background:#0003; touch-action:none; pointer-events:auto; display:grid; place-items:center; }
+ .gta-touch-stick span { width:44px; height:44px; background:#ffffff70; border:2px solid #fff8; border-radius:50%; transform:translate(var(--stick-x,0px),var(--stick-y,0px)); }
+ .gta-touch-buttons { display:flex; gap:12px; pointer-events:auto; }
+ .gta-touch-buttons:has([data-game-exit]:not([hidden])) { flex-direction:column; }
+ .gta-touch-buttons button { border:2px solid #fff7; border-radius:50%; width:62px; height:62px; color:#fff; background:#0005; font:16px Futura,sans-serif; touch-action:none; }
+}
+@media (pointer:coarse) and (max-height:550px) { .gta-touch-controls { bottom:125px; } .gta-touch-stick { width:80px; height:80px; } }
+.gta-world.is-3d .gta-missions { inset:0; display:block; }
+.gta-radar-map { display:block; width:100%; height:100%; image-rendering:auto; }
+.gta-world.is-3d .gta-radar-house { display:none; }
+.gta-world.is-3d .gta-mission { position:absolute; min-width:0; min-height:0; }
+
+/* The illustrated loading screen and the original PC frontend typography. */
+.gta-loading,.gta-brief { position:relative; width:100%; height:100%; }
+.gta-loading { overflow:hidden; background:#10120f; }
+.gta-loading-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; }
+.gta-loading-footer { position:absolute; left:5%; bottom:5%; width:min(320px,58vw); color:#fff; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
+.gta-loading-footer p { margin:0 0 10px; font:700 16px/1.4 Futura,Arial,sans-serif; }
+#gta-loading-progress { display:block; appearance:none; width:100%; height:12px; border:2px solid #0c0c0c; border-radius:0; color:#d7d5c7; background:#222; }
+#gta-loading-progress::-webkit-progress-bar { background:#222; }
+#gta-loading-progress::-webkit-progress-value { background:#d7d5c7; }
+#gta-loading-progress::-moz-progress-bar { background:#d7d5c7; }
+.gta-loading-footer button { position:fixed; top:5%; right:5%; min-height:44px; margin:0; padding:10px 16px; border:0; border-radius:0; color:#fff; background:#000b; font:700 14px/1.5 Futura,Arial,sans-serif; cursor:pointer; }
+.gta-loading :focus-visible,.gta-brief :focus-visible { outline:2px solid #accbf1; outline-offset:5px; }
+.gta-brief { overflow:auto; isolation:isolate; background:#000; scrollbar-color:#687d91 #000; scrollbar-width:thin; }
+.gta-brief-art { position:absolute; z-index:-1; inset:0 0 auto auto; width:54%; height:85%; background:url('../game/fronten2/back3.png') top right / contain no-repeat; pointer-events:none; }
+.gta-brief-content { position:relative; width:min(640px,62%); margin-left:7%; padding:clamp(32px,6vh,64px) 0 40px; }
+.gta-brief h1 { margin:0 0 18px; color:#accbf1; font:900 clamp(43px,5.4vw,74px)/1.05 'Pricedown Bl',sans-serif; }
+.gta-brief h1:focus { outline:none; }
+.gta-brief-education { margin:0 0 24px; color:#eee7cf; font:700 16px/1.6 Futura,Arial,sans-serif; }
+.gta-brief-school-meta { display:flex; flex-wrap:wrap; gap:24px; color:#b9c6d1; }
+.gta-brief-intro { max-width:31ch; text-wrap:balance; margin:0 0 25px; color:#fff; font:700 22px/1.45 Futura,Arial,sans-serif; }
+.gta-brief-work { margin:0 0 22px; max-width:53ch; font:700 15px/1.6 Futura,Arial,sans-serif; }
+.gta-brief-work > div + div { margin-top:18px; }
+.gta-brief-work dt { margin-bottom:3px; color:#accbf1; }
+.gta-brief-work dd { margin:0; color:#d2d5d6; }
+.gta-brief-role { color:#eee7cf; }
+.gta-brief-role::after { content:'. '; }
+.gta-brief-links { display:flex; flex-wrap:wrap; gap:12px 30px; margin:0 0 26px; }
+.gta-brief-links a { display:inline-flex; align-items:center; min-height:44px; color:#eee7cf; font:700 16px/1.4 BankGothic,sans-serif; text-decoration:underline; text-underline-offset:6px; }
+.gta-brief-link-label { font:inherit; white-space:nowrap; }
+.gta-brief-link-label small { font-size:12px; }
+.gta-brief-continue button { position:relative; min-height:48px; padding:8px 0; border:0; color:#accbf1; background:none; font:700 21px/1.4 BankGothic,sans-serif; cursor:pointer; }
+.gta-brief-continue button:disabled { color:#9da6ad; cursor:wait; }
+.gta-brief-continue p { margin:6px 0 0; color:#b4bec5; font:700 12px/1.5 Futura,Arial,sans-serif; }
+.gta-brief a:hover,.gta-brief button:hover,.gta-brief .is-brief-selected { color:#fff; }
+.gta-brief-cursor { position:absolute; z-index:2; left:0; top:0; width:18px; height:46px; pointer-events:none; transition:transform 140ms cubic-bezier(.16,1,.3,1); }
+.gta-brief ::selection { color:#000; background:#accbf1; }
+.gta-walk-help > span { display:block; }
+@media (max-width:700px) {
+ .gta-loading-art { object-position:72% top; }
+ .gta-loading-footer { left:6%; bottom:6%; width:62%; }
+ .gta-loading-footer p { font-size:14px; }
+ .gta-loading-footer button { top:3%; left:6%; right:auto; font-size:13px; }
+ .gta-brief-art { width:64%; height:290px; opacity:.4; }
+ .gta-brief-content { width:auto; margin:0; padding:36px 26px 32px 36px; }
+ .gta-brief h1 { font-size:42px; }
+ .gta-brief-education { font-size:14px; margin-bottom:20px; }
+ .gta-brief-school-meta { gap:16px; }
+ .gta-brief-intro { font-size:19px; margin-bottom:20px; }
+ .gta-brief-work { font-size:14px; line-height:1.55; }
+ .gta-brief-links { gap:8px 22px; margin-bottom:19px; }
+ .gta-brief-continue button { font-size:19px; }
+}
+@media (max-width:360px) { .gta-brief-links { gap:8px 16px; } .gta-brief-links a { font-size:14px; } }
+@media (min-width:701px) and (max-height:730px) {
+ .gta-brief-content { padding-top:28px; padding-bottom:28px; }
+ .gta-brief h1 { font-size:52px; margin-bottom:12px; }
+ .gta-brief-education { margin-bottom:16px; font-size:14px; }
+ .gta-brief-intro { font-size:20px; margin-bottom:17px; }
+ .gta-brief-work { font-size:14px; margin-bottom:14px; }
+ .gta-brief-work > div + div { margin-top:12px; }
+ .gta-brief-links { margin-bottom:14px; }
+}
+@media (prefers-reduced-motion:reduce) { .gta-brief-cursor { transition:none; } }
+
+/* One fade through black connects the illustrated opening, overview and world. */
+.gta-scene-curtain { position:absolute; z-index:50; inset:0; opacity:0; background:#000; pointer-events:auto; }
+.gta-home[aria-busy="true"] { cursor:progress; }
+.gta-loading[data-returning="true"] { background:#000; }
+.gta-loading[data-returning="true"] .gta-loading-art { visibility:hidden; }
+
+/* Contextual marker action. */
+#gta-action-prompt { padding:0; min-height:44px; border:0; background:none; cursor:pointer; }
+#gta-action-prompt:hover { color:#fff; }
+#gta-action-prompt:focus-visible { outline:2px solid #accbf1; outline-offset:5px; }
+
+/* Briefings use the game's text, selection arrow and compact help surfaces. */
+.grove-navigation { position:absolute; z-index:6; left:50%; bottom:24px; transform:translateX(-50%); display:flex; padding:0 8px; background:#101710; }
+.grove-navigation a,.grove-panel-nav a { display:flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:10px 14px; color:#f1eddc; font:700 13px/1.4 Futura,Arial,sans-serif; text-decoration:none; }
+.grove-navigation a:hover,.grove-panel-nav a:hover { color:#e3ca69; }
+.grove-navigation a:focus-visible { outline:2px solid #e3ca69; outline-offset:3px; }
+body[data-section="main"] .site-player { left:auto; right:max(18px,4%); }
+.gta-mission-context { margin-bottom:64px; }
+.grove-panel { position:fixed; inset:0; margin:0; width:100%; max-width:none; height:100dvh; max-height:none; padding:0; border:0; border-radius:0; background:transparent; color:#fff; overflow:hidden; overscroll-behavior:contain; color-scheme:dark; }
+.grove-panel[open] { display:flex; flex-direction:column; }
+.grove-panel::backdrop { background:#0009; }
+.grove-panel::before,.grove-panel::after { content:""; position:absolute; z-index:-1; left:0; right:0; height:116px; background:#000; pointer-events:none; }
+.grove-panel::before { top:0; }
+.grove-panel::after { bottom:0; height:72px; }
+.grove-panel *, .portfolio-content * { box-sizing:border-box; }
+.grove-panel-head { display:flex; align-items:center; gap:24px; padding:24px 4% 18px; flex:none; }
+.grove-panel-head h2 { flex:1; min-width:0; margin:0; color:#e3ca69; font:900 clamp(44px,4.3vw,64px)/1.1 'Pricedown Bl',sans-serif; text-shadow:3px 3px 0 #000,-1px -1px 0 #000; text-wrap:balance; }
+.grove-panel-head h2:focus { outline:none; }
+.grove-panel-close,.grove-panel-resume { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:44px; padding:8px 12px; border:0; border-radius:0; background:#000b; color:#fff; font:700 13px/1.4 Futura,Arial,sans-serif; text-decoration:none; cursor:pointer; flex:none; }
+.grove-panel-close svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; }
+.grove-panel-close:hover,.grove-panel-resume:hover { color:#e3ca69; }
+.grove-panel :is(a,button) { -webkit-tap-highlight-color:#e3ca6930; }
+.grove-panel-nav { display:flex; gap:12px; order:3; padding:10px 4% 18px; flex:none; }
+.grove-panel-nav a { justify-content:flex-start; padding-inline:0; margin-right:18px; color:#fff; text-shadow:2px 2px 0 #000,-1px -1px 0 #000; }
+.grove-panel-nav [aria-current="page"] { color:#e3ca69; }
+.grove-panel-content { padding:28px 4% 32px; overflow:hidden; min-height:0; flex:1; }
+.portfolio-content { color:#fff; font:700 15px/1.65 Futura,Arial,sans-serif; text-transform:none; letter-spacing:0; overflow-wrap:anywhere; }
+.portfolio-content .site-prose { font:inherit; color:inherit; letter-spacing:0; }
+.portfolio-content p { margin:0 0 18px; }
+.portfolio-content h2,.portfolio-content h3,.portfolio-content h4 { font:900 30px/1.15 'Pricedown Bl',sans-serif; color:#fff; text-transform:none; letter-spacing:0; margin:28px 0 16px; }
+.portfolio-content a { color:#e3ca69; text-underline-offset:5px; }
+.portfolio-content a:hover { color:#fff; }
+.portfolio-content :focus-visible,.grove-panel :focus-visible { outline:2px solid #e3ca69; outline-offset:4px; }
+.portfolio-content button { min-height:44px; padding:10px 16px; border:0; border-radius:0; background:#0009; color:#fff; font:700 14px/1.5 Futura,Arial,sans-serif; cursor:pointer; }
+.portfolio-content .site-measure { width:100%; max-width:none; margin:0; }
+.grove-panel-content > #project-bands { height:100%; }
+.briefing-browser { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,1.5fr); align-items:start; gap:32px; width:100%; height:100%; min-height:0; }
+.briefing-directory { width:min(280px,100%); max-height:100%; overflow-y:auto; padding:4px 6px 20px 0; scrollbar-color:#b4b0a0 #0008; scrollbar-width:thin; }
+.briefing-choices { display:flex; flex-direction:column; align-items:stretch; }
+.portfolio-content .briefing-choices button { position:relative; padding:10px 6px 10px 27px; background:transparent; color:#fff; font:700 16px/1.5 Futura,Arial,sans-serif; text-align:left; text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000; }
+.portfolio-content .briefing-choices button:hover { color:#e3ca69; }
+.portfolio-content .briefing-choices [aria-selected="true"] { color:#e3ca69; }
+.briefing-choices [aria-selected="true"]::before { content:""; position:absolute; left:5px; top:calc(50% - 6px); width:10px; height:12px; background:#e3ca69; clip-path:polygon(0 0,100% 50%,0 100%); filter:drop-shadow(1px 1px 0 #000); }
+.briefing-detail,.briefing-single { width:100%; max-width:80ch; max-height:100%; overflow-y:auto; padding:4px 8px 24px; margin:0; background:transparent; color:#fff; font-size:16px; line-height:1.7; text-shadow:2px 2px 0 #000,-1px -1px 0 #000; scrollbar-color:#b4b0a0 #0008; scrollbar-width:thin; }
+.briefing-single { width:60%; }
+.briefing-single { margin-left:auto; }
+.portfolio-content .briefing-detail > :is(h2,h3) { font-size:40px; margin:0 0 12px; text-wrap:balance; }
+.portfolio-content .briefing-subtitle { margin:0 0 24px; color:#e3ca69; font-size:13px; line-height:1.6; }
+.portfolio-content .briefing-detail p:last-child { margin-bottom:0; }
+.briefing-role-copy ul { list-style:none; padding:0; margin:0; }
+.briefing-role-copy li { margin:0 0 18px; }
+.briefing-role-copy li:last-child { margin:0; }
+.portfolio-text-link { display:inline-flex; align-items:center; min-height:44px; font-size:14px; }
+.portfolio-content .portfolio-lead { font-size:20px; line-height:1.5; color:#fff; }
+.portfolio-facts { margin:24px 0; }
+.portfolio-facts > div { display:grid; grid-template-columns:100px minmax(0,1fr); gap:16px; margin-bottom:16px; }
+.portfolio-facts dt { color:#e3ca69; font-size:13px; }
+.portfolio-facts dd { margin:0; color:#fff; }
+.portfolio-more { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+.portfolio-more a,.portfolio-settings a { display:inline-flex; align-items:center; min-height:44px; }
+.portfolio-settings { display:flex; gap:24px; margin-top:20px; font-size:13px; }
+.portfolio-contact { display:flex; flex-direction:column; gap:28px; }
+.portfolio-writings { width:100%; max-width:62ch; }
+.portfolio-writings section + section { margin-top:40px; }
+.portfolio-writings section > :is(h2,h3) { margin-top:0; }
+.portfolio-writings .writing-primary { display:inline-flex; align-items:center; gap:10px; min-height:44px; }
+.writing-primary svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; }
+.portfolio-writings .writing-entry :is(h3,h4) { margin:0 0 4px; font:700 20px/1.4 Futura,Arial,sans-serif; }
+.writing-entry :is(h3,h4) a { display:inline-flex; align-items:center; min-height:44px; }
+.writing-entry time { display:block; margin:0 0 14px; color:#eee7cf; font-size:13px; }
+.portfolio-contact a { display:block; padding:4px 0; color:#fff; font-size:16px; text-decoration:none; overflow-wrap:anywhere; }
+.portfolio-contact a span { display:block; margin-bottom:6px; color:#e3ca69; font:900 28px/1.2 'Pricedown Bl',sans-serif; }
+.portfolio-audio { display:grid; gap:24px; margin-top:28px; }
+.portfolio-audio button { justify-self:start; color:#e3ca69; }
+.portfolio-audio label { display:grid; gap:12px; }
+.portfolio-audio input { width:100%; min-height:44px; accent-color:#e3ca69; cursor:pointer; }
+.grove-panel-content .site-rows .menu-container { display:block; padding:0; margin:0; list-style:none; }
+.grove-panel-content .site-rows .menu-option { display:block; width:auto; margin:0; padding:0; font:inherit; transform:none; }
+.grove-panel-content .site-rows .menu-option a { display:block; padding:16px 0; min-height:44px; }
+.grove-panel-content .menu-option--datagame-left,.grove-panel-content .menu-option--datagame-right { display:block; float:none; width:auto; text-transform:none; }
+.grove-panel-content .menu-option--datagame-left { font-size:20px; }
+.grove-panel-content .menu-option--datagame-right { margin-top:8px; font-size:12px; color:#fff; }
+.grove-panel-content .site-post { max-width:none; }
+.grove-panel-content pre { max-width:100%; overflow-x:auto; }
+body.grove-panel-open :is(.site-player,.gta-help,.grove-navigation,.gta-world-footer,.gta-touch-controls,.gta-missions,.gta-game-hud) { visibility:hidden; }
+
+/* Direct links use the same briefing content without requiring a game. */
+body.portfolio-page { display:flex; flex-direction:column; align-items:stretch; height:auto; min-height:100dvh; padding:44px 5% 64px; background:#101010; color:#fff; overflow:auto; }
+body.portfolio-page::before { display:none; }
+.portfolio-page > .menu-header { position:static; flex:none; height:auto; padding:0; margin:0 0 32px; width:auto; }
+.portfolio-page .menu-title { position:static; padding:0; margin:0 0 12px; font:900 60px/1.1 'Pricedown Bl',sans-serif; color:#e3ca69; text-transform:none; transform:none; }
+.portfolio-page .menu-image { display:none; }
+.portfolio-page .menu-subtitle { padding:0; margin:0; font:700 15px/1.6 Futura,Arial,sans-serif; color:#fff; text-transform:none; }
+.portfolio-page > main { width:100%; max-height:none; padding:0; flex:1; overflow:visible; }
+.portfolio-page .briefing-browser { grid-template-columns:minmax(220px,30%) minmax(0,1fr); }
+.portfolio-page .briefing-detail { width:100%; max-height:none; }
+.portfolio-page > .menu-footer { position:static; padding:24px 0 0; margin:24px 0 0; width:auto; height:auto; flex:none; }
+.portfolio-page .menu-option--back { position:static; margin:0; padding:0; transform:none; font:700 14px/1.5 Futura,Arial,sans-serif; }
+.portfolio-page .menu-option--back a { display:inline-flex; align-items:center; min-height:44px; padding:8px 0; color:#e3ca69; font:inherit; text-transform:none; }
+.portfolio-page #shell { margin-top:16px; }
+.portfolio-page .site-player { position:static; width:max-content; max-width:100%; }
+.portfolio-page .site-player-bar { display:none; }
+@media (max-width:900px) {
+ .grove-panel::backdrop { background:#000b; }
+ .grove-panel-head { display:grid; grid-template-columns:1fr auto; padding:18px 20px 10px; gap:4px; }
+ .grove-panel-head h2 { grid-column:1 / -1; font-size:38px; }
+ .grove-panel-resume { justify-self:start; padding-left:0; background:transparent; }
+ .grove-panel-close { padding-right:0; background:transparent; }
+ .grove-panel-nav { justify-content:space-between; padding:8px 20px max(12px,env(safe-area-inset-bottom)); gap:8px; }
+ .grove-panel-nav a { margin:0; font-size:12px; }
+ .grove-panel-content { padding:20px; }
+ .portfolio-content { font-size:14px; }
+ .briefing-browser { display:flex; flex-direction:column; justify-content:flex-start; gap:24px; }
+ .briefing-directory { width:100%; max-height:none; overflow:visible; padding:0; flex:none; }
+ .briefing-choices { flex-direction:row; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; padding:0 0 8px; gap:16px; }
+ .portfolio-content .briefing-choices button { white-space:nowrap; flex:none; font-size:14px; }
+ .briefing-detail,.briefing-single { width:100%; max-height:100%; padding:0 4px 24px; font-size:15px; }
+ .briefing-detail { flex:1; min-height:0; }
+ .portfolio-content .briefing-detail > :is(h2,h3) { font-size:30px; }
+ .portfolio-page .briefing-browser { height:auto; }
+ .portfolio-page .briefing-detail { width:100%; }
+ .portfolio-content .portfolio-lead { font-size:18px; }
+ .portfolio-facts > div { grid-template-columns:85px minmax(0,1fr); gap:12px; }
+}
+@media (max-width:820px) {
+ .grove-navigation { left:18px; right:18px; bottom:16px; transform:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1fr); padding:0 4px; }
+ .grove-navigation a { padding-inline:4px; font-size:12px; }
+ .gta-world { --dock-edge:82px; }
+ .gta-mission-context { margin-bottom:0; }
+ body[data-section="main"] .site-player { bottom:82px; }
+ .gta-touch-controls { bottom:230px; }
+ .portfolio-page .menu-title { font-size:46px; }
+ body.portfolio-page { padding-top:32px; }
+}
+@media (max-width:380px) {
+ .grove-navigation { left:12px; right:12px; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1fr); }
+ .grove-panel-nav { gap:4px; padding-inline:16px; }
+ body[data-section="main"] .site-player { width:178px; }
+ body[data-section="main"] .site-player-art { width:32px; height:32px; }
+}
+@media (max-width:600px) {
+ .gta-world-footer:has(#gta-action-prompt:not([hidden])) .gta-mission-context { transform:translateY(-28px); }
+}
+@media (max-height:550px) and (pointer:coarse) {
+ .grove-navigation { bottom:12px; }
+ .gta-world { --dock-edge:68px; }
+ body[data-section="main"] .site-player { bottom:68px; }
+ .gta-touch-controls { bottom:160px; }
+ .grove-panel-head { display:flex; padding-top:14px; }
+ .grove-panel-head h2 { font-size:36px; }
+ .grove-panel::before { height:80px; }
+ .grove-panel::after { height:60px; }
+ .grove-panel-content { padding-top:12px; }
+ .grove-panel-nav { padding-bottom:8px; }
+ .briefing-browser { flex-direction:row; }
+ .briefing-directory { width:32%; max-height:100%; overflow-y:auto; }
+ .briefing-choices { flex-direction:column; overflow-x:hidden; }
+ .briefing-detail,.briefing-single { width:60%; }
+}
