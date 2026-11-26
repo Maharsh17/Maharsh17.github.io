@@ -4,7 +4,7 @@ No single license covers this project. Each part carries its own.
 
 | Part | Location | License |
 |---|---|---|
-| Original work | `assets/js/`, `assets/css/`, `assets/data/`, page markup, `tools/`, `check.sh` | AGPL-3.0, see `LICENSE` |
+| Original work | `assets/js/`, `assets/css/`, `assets/data/`, `content/`, `templates/`, page markup, `tools/`, `check.sh` | AGPL-3.0, see `LICENSE` |
 | MapLibre GL JS 4.7.1 | `assets/vendor/maplibre/` | BSD-3-Clause, © MapLibre contributors |
 | GTA SA menu recreation | `assets/vendor/menu/` | **none declared**, © J33sus |
 | Notification library | `assets/vendor/notify/` | **none declared**, © J33sus |

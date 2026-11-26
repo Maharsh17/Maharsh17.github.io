@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{{name}} - {{title}}</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="{{up}}assets/vendor/menu/images/favicon-32x32.png">
+	<meta name="description" content="{{description}}">
+	<link rel="stylesheet" href="{{up}}assets/vendor/menu/fonts/myfonts.min.css">
+	<link rel="stylesheet" href="{{up}}assets/vendor/menu/css/normalize.min.css">
+	<link rel="stylesheet" href="{{up}}assets/vendor/menu/css/gtasamenu.min.css">
+	<link rel="stylesheet" href="{{up}}assets/vendor/notify/css/gtasa-notification.min.css">
+	<link rel="stylesheet" href="{{up}}assets/css/site.css">
+</head>
+<body data-section="{{section}}" class="{{body_class}}">
+	<a class="site-skip-link" href="#main-content">Skip to content</a>
+	<header class="menu-header">
+		<h1 class="menu-title">{{title}}</h1>
+{{subtitle_html}}		<div style="background-image: url('{{art_url}}');" class="menu-image"></div>
+	</header>
+	<main id="main-content" tabindex="-1" class="{{main_class}}">
+{{body_html}}
+	</main>
+	<footer class="menu-footer">
+		<span class="menu-option menu-option--back"><a href="{{back_url}}">back</a></span>
+	</footer>
+	<div id="shell" data-keep>
+		<div id="player" class="site-player">
+			<button type="button" class="site-player-play" aria-label="Play theme">
+				<img class="site-player-art" src="{{up}}assets/game/fronten1/radio_bounce.png" alt="">
+				<span class="site-player-glyph" aria-hidden="true">&#9654;</span>
+				<span class="site-player-label">Play theme</span>
+			</button>
+			<input class="site-player-bar" type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek theme" disabled>
+		</div>
+		<audio id="theme" preload="metadata" loop src="{{up}}assets/audio/theme.mp3"></audio>
+	</div>
+	<script src="{{up}}assets/vendor/notify/js/gtasa-notification.min.js" data-keep></script>
+	<script src="{{up}}assets/js/sky.js" data-keep></script>
+	<script src="{{up}}assets/js/cheats.js" data-keep></script>
+	<script src="{{up}}assets/js/player.js" data-keep></script>
+	<script src="{{up}}assets/js/nav.js" data-keep></script>
+	<script src="{{up}}assets/js/menu-sound.js" data-keep></script>
+	<script src="{{up}}assets/js/site.js"></script>
+{{scripts_html}}</body>
+</html>

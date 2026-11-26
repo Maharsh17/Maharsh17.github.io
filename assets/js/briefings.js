@@ -71,35 +71,33 @@
     select(Math.max(0, entries.findIndex((entry) => entry.id === selections[key])));
   };
 
-  window.renderExperienceBriefing = function (host) {
-    const roles = [...host.querySelectorAll(".site-role")];
-    if (!roles.length) return;
-    const resume = host.querySelector('a[href$=".pdf"]')?.cloneNode(true);
-    const labels = {
-      "NSF AI INVITE Institute": "NSF AI INVITE",
-      "Illinois Women in CS DevAda": "DevAda / FireWatch",
-      "Student Alumni Ambassadors": "Alumni Ambassadors",
-      "Management Leadership for Tomorrow": "MLT Career Prep",
-      "University of Illinois Urbana-Champaign": "UIUC",
-    };
-    const entries = roles.map((role) => ({
-      id: role.querySelector("h2,h3").textContent,
-      label: labels[role.querySelector("h2,h3").textContent] || role.querySelector("h2,h3").textContent,
-      title: role.querySelector("h2,h3").textContent,
-      subtitle: role.querySelector(".site-role-meta").textContent,
+  function renderContentBriefing(host, key) {
+    if (!host) return;
+    const articles = [...host.querySelectorAll(".portfolio-entry")];
+    const intro = host.querySelector(".portfolio-intro")?.cloneNode(true);
+    const resume = host.querySelector('[data-resume-link]')?.cloneNode(true);
+    const entries = articles.map((article) => ({
+      id: article.dataset.id,
+      label: article.dataset.label,
+      title: article.querySelector(".site-role-head h2, .site-role-head h3").textContent,
+      subtitle: article.querySelector(".site-role-meta").textContent,
       content() {
-        const copy = role.cloneNode(true);
-        copy.querySelector(".site-role-head").remove();
-        copy.className = "briefing-role-copy";
+        const copy = article.querySelector(".portfolio-entry-body").cloneNode(true);
+        copy.className = key === "projects" ? "briefing-project-copy" : "briefing-role-copy";
         return copy;
       },
     }));
-    window.renderBriefing(host, entries, "experience");
-    if (resume && !host.closest("dialog")) {
+    window.renderBriefing(host, entries, key);
+    if (intro) (host.querySelector(".briefing-directory") || host).prepend(intro);
+    if (resume && !host.closest("dialog") && entries.length) {
       resume.className = "portfolio-text-link";
       host.querySelector(".briefing-directory").append(resume);
     }
-  };
+  }
+  window.renderPortfolioProjects = (host) => renderContentBriefing(host, "projects");
+  window.renderExperienceBriefing = (host) => renderContentBriefing(host, "experience");
+  const projects = document.getElementById("project-bands");
+  if (projects) window.renderPortfolioProjects(projects);
   if (document.body.classList.contains("portfolio-page") && document.body.dataset.section === "missions")
     window.renderExperienceBriefing(document.querySelector("main"));
 })();

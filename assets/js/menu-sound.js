@@ -4,8 +4,8 @@
  * every .menu-option present at the moment it ran. That had three problems
  * here:
  *
- *   - Rows rendered later never got one. projects.js fetches its data and
- *     builds the rows after that script has already finished, so the entire
+ *   - Rows rendered later never got one. Briefings build their selectors
+ *     after that script has already finished, so the entire
  *     projects page was silent.
  *   - The sound path was relative, so it resolved against whatever URL the
  *     page happened to have. From a blog post one directory down it 404'd.

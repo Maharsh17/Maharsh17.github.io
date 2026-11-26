@@ -1,2 +1,12 @@
 # Preserve upstream shader-string formatting in the generated Three.js bundle.
 assets/lib/gta-engine.js linguist-generated=true -whitespace
+
+# Edit content/ and templates/, then regenerate these static outputs.
+index.html linguist-generated=true
+projects/index.html linguist-generated=true
+experience/index.html linguist-generated=true
+writings/index.html linguist-generated=true
+contact/index.html linguist-generated=true
+blog/index.html linguist-generated=true
+blog/*/index.html linguist-generated=true
+assets/data/places.json linguist-generated=true

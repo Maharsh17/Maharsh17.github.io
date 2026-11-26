@@ -29,22 +29,15 @@ for j in assets/js/*.js; do
   node --check "$j" >/dev/null 2>&1 || fail "syntax error in $j"
 done
 
-# 3b. The blog generator parses
-# ast.parse rather than py_compile: writing bytecode is py_compile's whole job,
-# so it ignores -B and left a __pycache__ in scripts/ on every verification run.
-python3 -c 'import ast,sys; ast.parse(open(sys.argv[1]).read())' tools/build-blog.py 2>/dev/null \
-  || fail "syntax error in tools/build-blog.py"
+# 3b. Content sources validate, generated output is fresh, and authoring contracts pass.
+python3 tools/build.py --check || fail "generated content is stale or invalid"
+python3 -m unittest discover -s tests || fail "content authoring tests failed"
 
 # 4. Data files are valid JSON
-for d in assets/data/overrides.json assets/data/timecyc.json assets/data/places.json assets/data/vehicles.json; do
+for d in assets/data/timecyc.json assets/data/places.json assets/data/vehicles.json; do
   [ -f "$d" ] || { fail "missing $d"; continue; }
   jq empty "$d" >/dev/null 2>&1 || fail "invalid JSON in $d"
 done
-
-# 4b. Every project override carries a band the renderer knows about, or it
-# is silently dropped from the page.
-BAD=$(jq -r 'to_entries[] | select((.value.category // "") | inside("research work,research software,personal") | not) | .key' assets/data/overrides.json 2>/dev/null)
-[ -n "$BAD" ] && { echo "$BAD" | sed 's/^/FAIL: unknown category on /'; FAIL=1; }
 
 # 4b2. Pages that need a library actually load it. A page rewrite dropped the
 # MapLibre <script> from map.html and every other check still passed: the file
@@ -76,7 +69,7 @@ done
 BAD=$(for f in $PAGES $POSTS; do
   [ -f "$f" ] || continue
   d=$(dirname "$f")
-  grep -oE '(href|src)="\.\.?/[^"]*"' "$f" | sed -E 's/^(href|src)="//; s/"$//' | sort -u | while read -r p; do
+  grep -oE '(href|src)="\.\.?/[^"]*"' "$f" | sed -E 's/^(href|src)="//; s/"$//' | sed 's/[?#].*//' | sort -u | while read -r p; do
     t="$d/$p"
     # A clean-URL link points at a directory, which -e would call fine even if
     # the folder were empty. What makes it a page is the index.html inside.

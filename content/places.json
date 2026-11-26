@@ -1,0 +1,40 @@
+{
+ "note": "Maharsh's own places in real WGS84 coordinates, rendered as MapLibre markers on map.html. Icons are radar sprites from the game's hud.txd.",
+ "places": [
+  {
+   "name": "Home base",
+   "detail": "Campus Circle, 1010 W University Ave, Urbana",
+   "icon": "radar_saveGame.png",
+   "lat": 40.117,
+   "lon": -88.2226
+  },
+  {
+   "name": "Siebel Center for Computer Science",
+   "detail": "CS half of the degree",
+   "icon": "radar_propertyG.png",
+   "lat": 40.1138,
+   "lon": -88.2249
+  },
+  {
+   "name": "College of Education",
+   "detail": "Learning Sciences half of the degree",
+   "icon": "radar_propertyR.png",
+   "lat": 40.1023,
+   "lon": -88.2295
+  },
+  {
+   "name": "Chipotle",
+   "detail": "Food spot, 528 E Green St",
+   "icon": "radar_diner.png",
+   "lat": 40.11042,
+   "lon": -88.23079
+  },
+  {
+   "name": "Student Alumni Ambassadors",
+   "detail": "VP of Alumni Relations. Alice Campbell Alumni Center (ACAC)",
+   "icon": "radar_Flag.png",
+   "lat": 40.1063,
+   "lon": -88.2196
+  }
+ ]
+}

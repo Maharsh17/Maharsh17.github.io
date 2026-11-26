@@ -34,8 +34,8 @@ GitHub. Keep reading surfaces compact and remove decorative fact-row dividers.
 My places keeps its dedicated map. Resume and Return have visible text labels.
 Do not invent project screenshots, game rewards, ratings or portfolio metrics.
 
-The actual standalone HTML and assets/data/overrides.json remain the content
-sources. The shared briefing renderer also works on direct Project and
+Markdown under content/ is the content source. HTML layouts live under
+templates/. tools/build.py generates standalone pages and the home templates. The shared briefing renderer also works on direct Project and
 Experience URLs. Preserve the standalone resume download. A native dialog owns
 focus and background input protection. The canvas, scene and music stay alive.
 Closing resumes the same CJ and camera and returns keyboard focus to gameplay.
@@ -226,3 +226,17 @@ San Andreas track label and Play theme or Pause theme state, with a clear SVG
 play/pause icon. A slim blue line shows real track progress. Keep it compact,
 keyboard accessible and clear of the radar, hints and navigation on phones.
 Do not add autoplay or change the existing theme and volume behavior.
+
+## Content authoring
+
+Keep personal copy in content/ Markdown, separate from templates/ layouts and
+assets/js behavior. One source file represents each project or experience.
+Generate the same static entries for direct reading and in-world selection.
+Use stable content IDs for remembered selection and front matter for labels,
+ordering, context and public links. Derive recruiter highlights from featured
+experience files, and feature the newest published technical post in Writings.
+
+Generated HTML is committed for the existing static Pages deployment. Validate
+metadata and Markdown before changing outputs. Check generated freshness and
+draft removal through the shared build command and tests. Preserve the visual
+composition and all game behavior during content editing.

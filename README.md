@@ -1,7 +1,7 @@
 # Maharsh Jani
 
-A personal portfolio inside a playable Grove Street scene. Static HTML and a
-bundled Three.js runtime need no framework, dependency install or build step.
+A personal portfolio inside a playable Grove Street scene. Markdown content builds into static HTML with Python. A bundled Three.js
+runtime runs the scene without a frontend framework or package install.
 
 The homepage loads the original CJ artwork, then opens Grove Street with a
 short recruiter introduction and a direct resume link. Explore as CJ or use
@@ -10,13 +10,14 @@ opens over the street, and Return restores the same character and camera.
 Escape closes content. Browser Back and Forward follow section history.
 
 Writings links to [Substack](https://substack.com/@janimaharsh) and the local
-technical blog. Project and experience selectors support keyboard arrows,
+technical blog. Project and experience content comes from Markdown. Their selectors support keyboard arrows,
 Home and End. Each section also has a standalone URL. If WebGL or a scene
 asset fails, the recruiter overview and portfolio links remain available.
 
 ## Run locally
 
 ```sh
+python3 tools/build.py
 python3 -m http.server 8899
 ```
 
@@ -28,8 +29,8 @@ Open <http://localhost:8899>. Any static server works.
 ./check.sh
 ```
 
-Requires Node.js, Python 3, jq and curl. The checks cover required pages,
-JavaScript syntax, content data, local asset references, persistent audio,
+Requires Node.js, Python 3.9 or newer, jq and curl. The checks cover required pages,
+JavaScript syntax, content freshness, authoring tests, local asset references, persistent audio,
 MapLibre dependencies and HTTP responses. The script uses port 8899 for its
 temporary server and stops it afterward.
 
@@ -77,8 +78,11 @@ assets/lib/             Bundled Three.js and its MIT license
 assets/audio/           Theme audio
 assets/vendor/          Third-party menu, notifications and MapLibre
 
-src/posts/              Blog Markdown sources
-tools/build-blog.py     Blog generator
+content/                Editable Markdown and map locations
+templates/              HTML layouts
+tools/build.py          Static content generator
+tools/content_markdown.py  Markdown and front matter parser
+tests/test_content.py   Authoring and build contracts
 check.sh                Site verification
 DESIGN.md               Visual and interaction decisions
 docs/cheats.md          Playground cheat reference
@@ -90,29 +94,31 @@ and conversion details are in
 
 ## Edit content
 
-Edit project names, descriptions and ordering in `assets/data/overrides.json`.
-Each project uses `research software`, `research work` or `personal` as its
-category. `navLabel` supplies an optional shorter selector label, and `context`
-supplies an optional subtitle. Use `noRepo` or `private` when a public
-repository link should not appear.
+All personal website copy lives in `content/`. Edit `profile.md` for the
+homepage and About, individual files under `projects/` and `experience/` for
+those entries, and `contact.md` or `writings.md` for links and introductions.
+Technical posts live under `content/posts/`. Map locations use
+`content/places.json`.
 
-Experience copy lives in `experience/index.html`. The recruiter introduction
-and About content are in `index.html`. Substack and featured writing links
-are in `writings/index.html`. Personal map locations are in
-`assets/data/places.json`.
-
-## Publish a technical post
+Read [the editing guide](content/README.md) for examples, metadata fields,
+adding entries, draft posts and image paths.
 
 ```sh
-cp src/posts/TEMPLATE.md src/posts/YYYY-MM-DD-title.md
-# Edit the new source and set draft: false.
-python3 tools/build-blog.py
+python3 tools/build.py
 ./check.sh
 ```
 
-The filename supplies the URL slug. Front matter supports `title`, `date`,
-`summary` and `draft`. A post with `draft: true` is skipped. Edit Markdown
-sources and the generator rather than generated files under `blog/`.
+The builder validates sources before writing and updates all generated pages.
+Writings automatically features the newest published technical post. Projects
+have full HTML descriptions even without JavaScript. A previously published
+post marked as a draft loses its generated page on the next build.
+
+Layouts live in `templates/`. Edit the sources and rebuild instead of editing
+generated HTML. `python3 tools/build.py --check` checks freshness without
+writing files, and `check.sh` includes it alongside the content tests.
+
+Commit source changes and rebuilt output together. GitHub Pages continues to
+serve the committed static pages with its existing configuration.
 
 ## Hosting and licenses
 

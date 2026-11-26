@@ -15,7 +15,7 @@
 	if (!el || typeof maplibregl === "undefined") return;
 
 	// Resolved against this file, not the page, for the same reason as
-	// projects.js: the map page is one level down but the script is shared.
+	// the portfolio: the map page is one level down but the script is shared.
 	var HERE = (document.currentScript && document.currentScript.src) || location.href;
 	function asset(rel) { return new URL(rel, HERE).href; }
 

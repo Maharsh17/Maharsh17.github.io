@@ -12,7 +12,7 @@ publishes at `/blog/why-i-hate-yaml.html`.
 Then run:
 
 ```
-python3 scripts/build-blog.py
+python3 tools/build.py
 ```
 
 ## What you can write
