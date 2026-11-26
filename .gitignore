@@ -10,5 +10,4 @@ gta-reversed/
 # Local design previews and agent session state
 design/
 docs/superpowers/
-.impeccable/hook.cache.json
-.impeccable/config.local.json
+.impeccable/
