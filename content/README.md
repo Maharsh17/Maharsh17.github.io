@@ -25,9 +25,10 @@ rebuilt pages so GitHub Pages serves the updated content.
 HTML layouts live in `templates/`. The generated HTML files carry a notice at
 the top. Make layout changes in templates and content changes here.
 
-In `profile.md`, `identity` is the education line, `incoming_role` and
-`current_role` are the recruiter essentials, `headline` is the one-line purpose,
-and `interests` is the personal line beneath it.
+In `profile.md`, `identity` is the education line. `incoming_role`,
+`incoming_organization` and `incoming_term` describe the upcoming internship.
+`current_role` and `current_organization` describe the current position.
+`headline` is the one-line purpose, and `interests` is the personal line beneath it.
 
 ## Projects
 

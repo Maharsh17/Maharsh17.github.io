@@ -3,8 +3,11 @@ name: Maharsh Jani
 description: Maharsh Jani - Computer Science & Learning Sciences at UIUC, May 2028. Incoming SWE Intern at Apple, Summer 2027. Research Software Engineer at NSF AI INVITE Institute.
 headline: Using technology as a force for good.
 identity: Computer Science & Learning Sciences @ UIUC | May 2028
-incoming_role: Incoming SWE Intern at Apple | Summer 2027
-current_role: Research Software Engineer @ NSF AI INVITE Institute
+incoming_role: Incoming SWE Intern
+incoming_organization: Apple
+incoming_term: Summer 2027
+current_role: Research Software Engineer
+current_organization: NSF AI INVITE Institute
 interests: Other interests include triathlons (swim, bike, run) and contrarian ideas.
 subject: Computer Science & Learning Sciences
 institution: University of Illinois Urbana-Champaign

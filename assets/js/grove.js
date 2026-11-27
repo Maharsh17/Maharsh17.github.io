@@ -708,7 +708,7 @@ export async function mountGrove(
         e.altKey ||
         e.ctrlKey ||
         e.metaKey ||
-        e.target.closest("input,textarea,button,select,a")
+        e.target.closest("input,textarea,button,select,a,.gta-arrival-copy")
       )
         return;
       const k = e.key.toLowerCase();

@@ -33,7 +33,7 @@
 			<div class="gta-brief-content">
 				<h1 id="gta-brief-name" tabindex="-1">{{name}}</h1>
 				<p class="gta-brief-education">{{subject}}<br>{{institution}}<br><span class="gta-brief-school-meta"><span>Expected {{graduation}}</span><span>{{gpa}} GPA</span></span></p>
-				<p class="gta-brief-intro">{{incoming_role}}</p>
+				<p class="gta-brief-intro">{{incoming_role}} at {{incoming_organization}} | {{incoming_term}}</p>
 				<p class="gta-brief-intro">{{headline}}</p>
 				<p>{{interests}}</p>
 				<dl class="gta-brief-work">
@@ -47,10 +47,12 @@
 			<div class="gta-street" aria-hidden="true"></div><canvas id="gta-scene" class="gta-scene" aria-label="Third-person Grove Street. WASD moves CJ, drag to look, Shift sprints, Space jumps."></canvas>
 			<header class="gta-help">
 				<h1>{{name}}</h1>
-				<div class="gta-arrival-frame"><div class="gta-arrival" id="gta-arrival"><div class="gta-arrival-copy">
+				<div class="gta-arrival-frame"><div class="gta-arrival" id="gta-arrival"><div class="gta-arrival-copy" tabindex="0" role="region" aria-label="About Maharsh">
 					<p class="gta-identity">{{identity}}</p>
-					<p class="gta-arrival-role">{{incoming_role}}</p>
-					<p class="gta-arrival-role">{{current_role}}</p>
+					<dl class="gta-arrival-work">
+						<div><dt>{{incoming_role}}</dt><dd>{{incoming_organization}}<span>{{incoming_term}}</span></dd></div>
+						<div><dt>{{current_role}}</dt><dd>{{current_organization}}</dd></div>
+					</dl>
 					<p class="gta-arrival-intro">{{headline}}</p>
 					<p class="gta-arrival-interests">{{interests}}</p>
 				</div></div></div>
@@ -58,6 +60,7 @@
 			</header>
 			<div class="gta-game-hud" role="img" aria-label="Money $0. Health 100 percent. Wanted level 0 of 6."><img src="./assets/game/hud/fist.png" alt=""><div><span id="gta-clock">12:00</span><i class="gta-armor" hidden></i><i class="gta-health"></i><span class="gta-money">$00000000</span><span class="gta-wanted" aria-hidden="true"><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span></span></div></div>
 			<p id="gta-cheat-feedback" class="gta-cheat-feedback" role="status" hidden></p><p id="gta-wasted" class="gta-wasted" role="status" hidden>Wasted</p>
+			<div id="gta-welcome" class="gta-welcome" role="status" aria-live="polite" hidden><p>Welcome, CJ.</p><span data-viewer-message>Grove Street. Home.</span></div>
 			<nav class="gta-missions" aria-label="Portfolio missions">
 				<a class="gta-mission is-active" style="--x:34%;--y:55%;--marker:#e2c95d" href="./projects/" data-mission="projects" data-title="projects" data-note="Research, software &amp; personal builds"><span class="gta-marker" aria-hidden="true"><img src="./assets/game/hud/radar_modGarage.png" alt=""></span><span class="gta-mission-name">projects</span></a>
 				<a class="gta-mission" style="--x:66%;--y:45%;--marker:#73b65a" href="./experience/" data-mission="experience" data-title="experience" data-note="Research &amp; engineering at Illinois"><span class="gta-marker" aria-hidden="true"><img src="./assets/game/hud/radar_school.png" alt=""></span><span class="gta-mission-name">experience</span></a>

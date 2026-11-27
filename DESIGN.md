@@ -59,22 +59,27 @@ scene loading finishes.
 
 ## Grove Street arrival
 
-Keep the original CJ loading artwork visible for at least 1.8 seconds on fast
-loads. Its progress bar reflects actual asset downloads and preparation. Read
-my overview bypasses that presentation and remains readable until a choice.
-Failed WebGL or assets open this usable overview. Loading normally fades through
+Keep the Grove Street sunset screenshot visible for at least 1.8 seconds on fast
+loads. Its progress bar reflects actual asset downloads and preparation.
+Failed WebGL or assets open the usable overview. Loading normally fades through
 black into Grove Street, with CJ already grounded and in an idle pose.
 
-Maharsh's name, verified AI tutor tooling introduction and UIUC background sit
-over the scene. Moving, dragging the camera or opening content fades the copy
-out over 320ms and collapses its grid row over 550ms. Padding and margins stay
-static. Keep a smaller name and direct Resume link. Do not move focus when the
-copy recedes. Preload the three existing font files to prevent a font swap.
+Maharsh's name, education and graduation date lead the introduction. Stack the
+incoming Apple internship and current NSF AI INVITE research role beneath it.
+Organizations use amber Futura at 22px on desktop and 19px on phones. Role titles
+use smaller white Futura. Follow with the purpose and interests in secondary
+text. Keep the native fonts and a soft dark scrim that dissolves into the street,
+without a solid card around the introduction. All copy lives in content/profile.md.
+Moving, dragging the camera or opening content fades the copy out over 320ms and
+collapses its grid row over 550ms. Keep a smaller name and direct Resume link.
+Do not move focus when the copy recedes. Preload the existing fonts.
 
-The full-screen 1600 by 1200 illustration fills the viewport without stretching.
-Preserve CJ's face with top alignment and a right-biased phone crop. Keep loading
-text at bottom left and the overview button away from the face. The image is
-about 127 KB. Do not restore the rejected boxed collage or large footer mask.
+Show one silent Welcome, CJ notification after the scene transition finishes.
+Use the existing counter service's returned ordinal, retaining the first number
+locally for returning visitors. Local previews only read the counter. If the
+service fails, show the welcome without a fabricated number. Fade the message
+out after seven seconds. On short phones, wait until the introduction recedes
+so the welcome cannot cover the recruiter details. Respect reduced motion.
 
 ## Scene and input
 

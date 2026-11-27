@@ -257,81 +257,74 @@
     }
   }
 
-  // A static site cannot count its own visitors, so the tally lives on a free
-  // keyless counter. /hit/ increments and returns the new value; /get/ only
-  // reads, which is what local development uses so that reloading this page
-  // fifty times while working on it does not inflate the real number.
-  var COUNTER = "https://abacus.jasoncameron.dev/";
-  var LOCAL =
-    location.hostname === "localhost" ||
-    location.hostname === "127.0.0.1" ||
-    location.protocol === "file:";
+  const world = document.getElementById("gta-world");
+  const main = document.getElementById("main-content");
+  const welcome = document.getElementById("gta-welcome");
+  const signal = window.__gtaHomeController?.signal;
+  if (!world || !welcome || window.__gtaGreeted) return;
 
-  // ponytail: sound is off on purpose. Browsers block audio until the user
-  // has clicked something, so an entry notification is silent no matter what
-  // we pass.
-
-  // This file re-runs on every client-side swap, so returning to the main
-  // menu would otherwise greet and re-count the visitor each time. The flag
-  // lives on window because the swap re-executes this whole closure.
-  if (window.__gtaGreeted) return;
-  window.__gtaGreeted = true;
-
-  // Only a first visit increments the counter; every later visit reads it.
-  // That keeps the number a count of people rather than of page loads while
-  // still showing the tally every time. localStorage can throw when storage
-  // is blocked, in which case every visit reads as the first one.
-  var SEEN = "gta-viewer-count-seen";
-  var seen = false;
+  // Keep a visitor's original number. Local previews never increment the tally.
+  const local = ["localhost", "127.0.0.1"].includes(location.hostname) || location.protocol === "file:";
+  const numberKey = "gta-viewer-number";
+  let saved = 0;
+  let seen = false;
   try {
-    seen = localStorage.getItem(SEEN) === "1";
-  } catch (e) {}
-
-  var announced = false;
-
-  function announce(count) {
-    if (announced) return;
-    announced = true;
-    var message = "Welcome CJ";
-    // The greeting has to stand on its own. If the counter is slow, down or
-    // blocked, the visitor still gets the same welcome minus one line,
-    // rather than an apology or a zero presented as a real tally.
-    if (count > 0) {
-      message += "~n~~n~You're the " + ordinal(count) + " viewer";
-      // Marked only once the tally is actually on screen, so a counter
-      // outage does not silently spend the visitor's one shot at it.
-      try {
-        localStorage.setItem(SEEN, "1");
-      } catch (e) {}
-    }
-    var greeting = document.querySelector(".gta-help");
-    if (greeting) {
-      greeting.title =
-        count > 0
-          ? "Welcome CJ. Viewer " + count.toLocaleString() + "."
-          : "Welcome CJ.";
-      return;
-    }
-    GTASA.notification({
-      message: message,
-      position: "bottom right",
-      time: 6000,
-      enableSound: false,
-    });
+    saved = Number(localStorage.getItem(numberKey));
+    seen = localStorage.getItem("gta-viewer-count-seen") === "1";
+  } catch (_) {}
+  const validCount = value => Number.isSafeInteger(value) && value > 0;
+  if (!window.__gtaViewerCount) {
+    window.__gtaViewerCount = validCount(saved) ? Promise.resolve(saved) :
+      fetch("https://abacus.jasoncameron.dev/" + (local || seen ? "get" : "hit") + "/janimaharsh.com/home", { signal: AbortSignal.timeout(2500) })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => {
+          const count = data?.value;
+          if (!validCount(count)) return 0;
+          if (!local) {
+            try {
+              localStorage.setItem(numberKey, String(count));
+              localStorage.setItem("gta-viewer-count-seen", "1");
+            } catch (_) {}
+          }
+          return count;
+        })
+        .catch(() => 0);
   }
 
-  setTimeout(function () {
-    announce(0);
-  }, 2500);
-
-  fetch(COUNTER + (LOCAL || seen ? "get" : "hit") + "/janimaharsh.com/home")
-    .then(function (r) {
-      return r.ok ? r.json() : null;
-    })
-    .then(function (d) {
-      announce(d && d.value ? d.value : 0);
-    })
-    .catch(function () {
-      announce(0);
-    });
+  let countReady = false;
+  let viewer = 0;
+  let dismissTimer;
+  let animation;
+  const observer = new MutationObserver(announce);
+  observer.observe(main, { attributes: true, attributeFilter: ["data-mode", "aria-busy"] });
+  observer.observe(world, { attributes: true, attributeFilter: ["class"] });
+  function announce() {
+    if (!countReady || signal?.aborted || window.__gtaGreeted ||
+        main.dataset.mode !== "world" || main.getAttribute("aria-busy") !== "false") return;
+    if (matchMedia("(max-width:820px) and (max-height:740px)").matches &&
+        !world.classList.contains("is-exploring")) return;
+    window.__gtaGreeted = true;
+    observer.disconnect();
+    welcome.querySelector("[data-viewer-message]").textContent = validCount(viewer)
+      ? "You're the " + ordinal(viewer) + " viewer."
+      : "Grove Street. Home.";
+    welcome.hidden = false;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    animation = welcome.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 0 : 450, fill: "both" });
+    dismissTimer = setTimeout(async () => {
+      animation = welcome.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 0 : 450, fill: "both" });
+      try { await animation.finished; } catch (_) { return; }
+      welcome.hidden = true;
+    }, 7000);
+  }
+  window.__gtaViewerCount.then(count => {
+    viewer = count;
+    countReady = true;
+    announce();
+  });
+  signal?.addEventListener("abort", () => {
+    observer.disconnect();
+    clearTimeout(dismissTimer);
+    animation?.cancel();
+  }, { once: true });
 })();
