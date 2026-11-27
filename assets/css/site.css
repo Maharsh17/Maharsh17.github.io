@@ -820,25 +820,26 @@ body[data-section="main"]::before { display:none; }
 /* The street owns the middle of the screen. HUD and footer reserve their space. */
 .gta-world { isolation:isolate; --dock-edge:24px; --dock-height:150px; --world-edge:4%; }
 .gta-world::after { content:""; position:absolute; z-index:1; inset:auto 0 0; height:230px; background:linear-gradient(0deg,#0009,transparent); pointer-events:none; }
-.gta-help { position:absolute; z-index:5; top:4%; left:var(--world-edge); width:430px; max-width:calc(100% - 270px); font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
-.gta-help h1 { margin:0; font:900 44px/1.1 'Pricedown Bl',sans-serif; color:#fff; transition:font-size 500ms cubic-bezier(.16,1,.3,1); }
-.gta-help::before { content:""; position:absolute; z-index:-1; inset:-36px -110px -40px -60px; background:linear-gradient(90deg,#000d 0%,#000a 60%,transparent); mask-image:linear-gradient(#000 80%,transparent); pointer-events:none; transition:opacity 400ms ease-out; }
+.gta-help { position:absolute; z-index:5; top:4%; left:var(--world-edge); width:430px; max-width:calc(100% - 270px); font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:2px 2px 1px #000,-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000; }
+.gta-help h1 { margin:0; font:900 52px/1.1 'Pricedown Bl',sans-serif; color:#fff; transition:font-size 500ms cubic-bezier(.16,1,.3,1); }
+.gta-help::before { content:""; position:absolute; z-index:-1; inset:-36px -60px -40px -60px; background:linear-gradient(90deg,#0008 0%,#0005 55%,transparent); mask-image:linear-gradient(#000 75%,transparent); pointer-events:none; transition:opacity 400ms ease-out; }
 .gta-world.is-exploring .gta-help::before { opacity:0; }
 .gta-help p { margin:0; }
 .gta-arrival-frame { display:grid; grid-template-rows:1fr; opacity:1; transition:opacity 320ms ease-out,grid-template-rows 550ms cubic-bezier(.16,1,.3,1),visibility 550ms; }
 .gta-arrival { min-height:0; overflow:hidden; color:#fff; }
-.gta-arrival-copy { margin-top:12px; padding:4px 0 12px; }
-.gta-arrival .gta-identity { color:#fff; font-size:13px; line-height:1.6; text-wrap:pretty; }
-.gta-arrival-work { display:grid; gap:8px; margin-top:16px; color:#fff; font-size:13px; line-height:1.6; text-wrap:pretty; }
+.gta-arrival-copy { margin-top:17px; padding:4px 0 12px; }
+.gta-arrival .gta-identity { max-width:32ch; color:#eee7cf; font-size:17px; line-height:1.45; text-wrap:pretty; }
+.gta-arrival-work { display:grid; gap:12px; margin-top:23px; color:#fff; font-size:15px; line-height:1.5; text-wrap:pretty; }
 .gta-arrival-work span { white-space:nowrap; }
-.gta-arrival .gta-arrival-interests { max-width:40ch; margin-top:16px; color:#fff; font-size:12px; line-height:1.6; text-wrap:pretty; }
+.gta-arrival .gta-arrival-interests { max-width:36ch; margin-top:20px; color:#eee7cf; font-size:13px; line-height:1.6; text-wrap:pretty; }
 .gta-welcome { position:absolute; z-index:6; right:var(--world-edge); bottom:170px; width:248px; padding:16px 20px; background:#000d; color:#fff; text-shadow:1px 2px #000; pointer-events:none; }
 .gta-welcome p { margin:0 0 6px; color:#e9d99e; font:900 30px/1.1 'Pricedown Bl',sans-serif; }
 .gta-welcome span { font:700 14px/1.5 Futura,Arial,sans-serif; }
-.gta-world-links { display:flex; gap:6px; margin-top:8px; }
-.gta-world-links a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 12px; background:#000d; color:#fff; font:700 13px/1.5 Futura,Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; }
+.gta-world-links { display:flex; gap:6px; margin-top:10px; }
+.gta-world-links a { display:inline-flex; align-items:center; justify-content:space-between; gap:20px; min-width:128px; min-height:44px; padding:10px 16px; background:#e9d99e; color:#191c15; font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:none; text-decoration:none; transition:background-color 160ms ease-out; }
+.gta-world-links svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; }
 .gta-world-links small { font-size:12px; color:#eee7cf; }
-.gta-world-links a:hover { color:#e9dc9a; }
+.gta-world-links a:hover { background:#fff0b7; color:#191c15; }
 .gta-world-links a:focus-visible { outline:2px solid #accbf1; outline-offset:3px; }
 .gta-world.is-exploring .gta-arrival-frame { grid-template-rows:0fr; opacity:0; visibility:hidden; }
 .gta-world.is-exploring .gta-help h1 { font-size:27px; }
@@ -908,6 +909,9 @@ body[data-section="main"].gta-menu-open .gtasa-notification-container { display:
  .gta-help { top:22px; width:min(320px,calc(100% - 36px)); max-width:none; }
  .gta-help h1 { max-width:calc(100vw - 180px); font-size:clamp(24px,6.9vw,36px); white-space:nowrap; }
  .gta-arrival-copy { margin-top:54px; width:min(275px,100%); padding:4px 0 10px; }
+ .gta-arrival .gta-identity { font-size:15px; }
+ .gta-arrival-work { margin-top:18px; gap:10px; font-size:14px; }
+ .gta-arrival .gta-arrival-interests { margin-top:16px; }
  .gta-welcome { right:18px; bottom:230px; width:225px; padding:14px 18px; }
  .gta-world.is-exploring .gta-help h1 { font-size:clamp(20px,5.3vw,27px); }
  .gta-identity { font-size:12px; line-height:1.45; }
