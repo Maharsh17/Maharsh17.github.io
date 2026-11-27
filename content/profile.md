@@ -14,7 +14,7 @@ degree: BS Computer Science & Learning Sciences
 graduation: May 2028
 gpa: 4.0
 about_subtitle: Computer Science & Learning Sciences / UIUC
-resume_url: ./Maharsh_Jani_Resume_.pdf
+resume_url: ./resume.pdf
 ---
 
 At the NSF AI INVITE Institute, I build software that turns robotics session data into context for AI tutors. At DevAda, I lead four developers building FireWatch, a wildfire severity forecast.

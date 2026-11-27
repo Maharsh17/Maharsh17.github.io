@@ -50,7 +50,7 @@ class BuildTests(unittest.TestCase):
             shutil.copytree(repo / folder, self.root / folder)
         (self.root / 'assets/js').mkdir(parents=True)
         shutil.copy2(repo / 'assets/js/briefings.js', self.root / 'assets/js/briefings.js')
-        (self.root / 'Maharsh_Jani_Resume_.pdf').write_bytes(b'%PDF-test')
+        (self.root / 'resume.pdf').write_bytes(b'%PDF-test')
 
     def tearDown(self):
         self.tmp.cleanup()
