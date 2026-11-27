@@ -76,12 +76,16 @@ Moving, dragging the camera or opening content fades the copy out over 320ms and
 collapses its grid row over 550ms. Keep a smaller name and direct Resume link.
 Do not move focus when the copy recedes. Preload the existing fonts.
 
-Show one silent Welcome, CJ notification after the scene transition finishes.
+Show one silent Welcome, CJ help message after the introduction recedes.
 Use the existing counter service's returned ordinal, retaining the first number
 locally for returning visitors. Local previews only read the counter. If the
 service fails, show the welcome without a fabricated number. Fade the message
-out after seven seconds. On short phones, wait until the introduction recedes
-so the welcome cannot cover the recruiter details. Respect reduced motion.
+out after six seconds. Welcome and cheat feedback share a single compact,
+upper-left help slot below the name and Resume link. Use white Futura on a
+translucent black rectangle, with no oversized title or amber heading. Cheat
+activation and deactivation replace the current message and last four seconds.
+If a cheat is already displayed, wait before showing the first welcome.
+Keep the slot clear of the phone HUD and bottom controls. Respect reduced motion.
 
 ## Scene and input
 

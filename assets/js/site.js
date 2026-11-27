@@ -236,7 +236,7 @@
 (function () {
   // Only the main menu speaks on entry. Firing on every section turns a nice
   // moment into background noise, so the rest never run this at all.
-  if (document.body.dataset.section !== "main" || typeof GTASA === "undefined")
+  if (document.body.dataset.section !== "main" || !window.GroveHelp)
     return;
 
   // 11th, 12th and 13th are the exceptions every naive version of this gets
@@ -259,9 +259,9 @@
 
   const world = document.getElementById("gta-world");
   const main = document.getElementById("main-content");
-  const welcome = document.getElementById("gta-welcome");
+  const help = document.getElementById("gta-help-message");
   const signal = window.__gtaHomeController?.signal;
-  if (!world || !welcome || window.__gtaGreeted) return;
+  if (!world || !help || window.__gtaGreeted) return;
 
   // Keep a visitor's original number. Local previews never increment the tally.
   const local = ["localhost", "127.0.0.1"].includes(location.hostname) || location.protocol === "file:";
@@ -293,29 +293,21 @@
 
   let countReady = false;
   let viewer = 0;
-  let dismissTimer;
-  let animation;
   const observer = new MutationObserver(announce);
   observer.observe(main, { attributes: true, attributeFilter: ["data-mode", "aria-busy"] });
-  observer.observe(world, { attributes: true, attributeFilter: ["class"] });
+  observer.observe(world, { attributes: true, attributeFilter: ["class", "inert"] });
+  observer.observe(help, { attributes: true, attributeFilter: ["hidden"] });
   function announce() {
-    if (!countReady || signal?.aborted || window.__gtaGreeted ||
+    if (!countReady || signal?.aborted || window.__gtaGreeted || world.inert ||
         main.dataset.mode !== "world" || main.getAttribute("aria-busy") !== "false") return;
-    if (matchMedia("(max-width:820px) and (max-height:740px)").matches &&
-        !world.classList.contains("is-exploring")) return;
+    if (!world.classList.contains("is-exploring") ||
+        (!help.hidden && help.dataset.kind === "cheat")) return;
     window.__gtaGreeted = true;
     observer.disconnect();
-    welcome.querySelector("[data-viewer-message]").textContent = validCount(viewer)
-      ? "You're the " + ordinal(viewer) + " viewer."
-      : "Grove Street. Home.";
-    welcome.hidden = false;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    animation = welcome.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 0 : 450, fill: "both" });
-    dismissTimer = setTimeout(async () => {
-      animation = welcome.animate([{ opacity: 1 }, { opacity: 0 }], { duration: reduced ? 0 : 450, fill: "both" });
-      try { await animation.finished; } catch (_) { return; }
-      welcome.hidden = true;
-    }, 7000);
+    const message = validCount(viewer)
+      ? "Welcome, CJ.\nYou're the " + ordinal(viewer) + " viewer."
+      : "Welcome, CJ.\nGrove Street. Home.";
+    window.GroveHelp.show(message, { duration: 6000, kind: "welcome" });
   }
   window.__gtaViewerCount.then(count => {
     viewer = count;
@@ -324,7 +316,5 @@
   });
   signal?.addEventListener("abort", () => {
     observer.disconnect();
-    clearTimeout(dismissTimer);
-    animation?.cancel();
   }, { once: true });
 })();

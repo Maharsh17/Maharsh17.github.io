@@ -86,23 +86,27 @@
   function hideFeedback() {
     clearTimeout(feedbackTimer);
     feedbackAnimation?.cancel();
-    const feedback = document.getElementById('gta-cheat-feedback');
+    const feedback = document.getElementById('gta-help-message');
     if (feedback) feedback.hidden = true;
   }
-  function flash(description, deactivated) {
-    const feedback = document.getElementById('gta-cheat-feedback');
+  function showHelp(message, { duration = 4000, description = '', kind = 'info' } = {}) {
+    const feedback = document.getElementById('gta-help-message');
     hideFeedback();
     if (feedback) {
-      const message = deactivated ? 'Cheat deactivated' : 'Cheat activated';
       feedback.textContent = message;
-      feedback.setAttribute('aria-label', message + '. ' + description);
+      feedback.setAttribute('aria-label', description ? message + ' ' + description : message);
+      feedback.dataset.kind = kind;
       feedback.hidden = false;
       if (!reducedMotion.matches) feedbackAnimation = feedback.animate([
         { opacity: 0 }, { opacity: 1, offset: 0.06 },
         { opacity: 1, offset: 0.88 }, { opacity: 0 },
-      ], { duration: 4000, fill: 'both' });
-      feedbackTimer = setTimeout(hideFeedback, 4000);
+      ], { duration, fill: 'both' });
+      feedbackTimer = setTimeout(hideFeedback, duration);
     }
+  }
+  window.GroveHelp = { show: showHelp, hide: hideFeedback };
+  function flash(description, deactivated) {
+    showHelp(deactivated ? 'Cheat deactivated' : 'Cheat activated', { description, kind: 'cheat' });
     tone.currentTime = 0;
     tone.play().catch(() => {});
   }
