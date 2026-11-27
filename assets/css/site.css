@@ -820,14 +820,16 @@ body[data-section="main"]::before { display:none; }
 /* The street owns the middle of the screen. HUD and footer reserve their space. */
 .gta-world { isolation:isolate; --dock-edge:24px; --dock-height:150px; --world-edge:4%; }
 .gta-world::after { content:""; position:absolute; z-index:1; inset:auto 0 0; height:230px; background:linear-gradient(0deg,#0009,transparent); pointer-events:none; }
-.gta-help { position:absolute; z-index:5; top:4%; left:var(--world-edge); width:370px; max-width:calc(100% - 270px); font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
+.gta-help { position:absolute; z-index:5; top:4%; left:var(--world-edge); width:430px; max-width:calc(100% - 270px); font:700 14px/1.5 Futura,Arial,sans-serif; text-shadow:2px 2px 1px #000,-1px -1px 1px #000; }
 .gta-help h1 { margin:0; font:900 44px/1.1 'Pricedown Bl',sans-serif; color:#fff; transition:font-size 500ms cubic-bezier(.16,1,.3,1); }
 .gta-help p { margin:0; }
 .gta-arrival-frame { display:grid; grid-template-rows:1fr; opacity:1; transition:opacity 320ms ease-out,grid-template-rows 550ms cubic-bezier(.16,1,.3,1),visibility 550ms; }
 .gta-arrival { min-height:0; overflow:hidden; color:#fff; }
 .gta-arrival-copy { margin-top:18px; padding:14px 18px; background:#000d; }
-.gta-arrival-intro { font-size:18px; line-height:1.45; text-wrap:balance; }
-.gta-arrival .gta-identity { margin-top:10px; color:#eee7cf; font-size:12px; }
+.gta-arrival .gta-identity { color:#eee7cf; font-size:14px; line-height:1.5; }
+.gta-arrival .gta-arrival-role { margin-top:12px; font-size:15px; line-height:1.45; }
+.gta-arrival .gta-arrival-intro { margin-top:16px; font-size:14px; line-height:1.5; }
+.gta-arrival .gta-arrival-interests { margin-top:8px; color:#eee7cf; font-size:13px; line-height:1.5; }
 .gta-world-links { display:flex; gap:6px; margin-top:8px; }
 .gta-world-links a { display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:8px 12px; background:#000d; color:#fff; font:700 13px/1.5 Futura,Arial,sans-serif; text-decoration:underline; text-underline-offset:4px; }
 .gta-world-links small { font-size:12px; color:#eee7cf; }

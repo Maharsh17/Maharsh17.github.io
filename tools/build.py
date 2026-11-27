@@ -135,7 +135,7 @@ def entry_html(root, entry):
 
 def collect(root=ROOT):
     source = root / 'content'
-    profile = load(source / 'profile.md', ['name', 'description', 'headline', 'identity', 'subject', 'institution', 'degree', 'graduation', 'gpa', 'about_subtitle', 'resume_url'])
+    profile = load(source / 'profile.md', ['name', 'description', 'headline', 'identity', 'incoming_role', 'current_role', 'interests', 'subject', 'institution', 'degree', 'graduation', 'gpa', 'about_subtitle', 'resume_url'])
     resume = profile['resume_url']
     if not resume.startswith('./') or not (root / resume).resolve().is_relative_to(root.resolve()) or not (root / resume).is_file():
         raise ContentError('content/profile.md: resume_url must point to an existing local resume using ./')

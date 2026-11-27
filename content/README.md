@@ -25,6 +25,10 @@ rebuilt pages so GitHub Pages serves the updated content.
 HTML layouts live in `templates/`. The generated HTML files carry a notice at
 the top. Make layout changes in templates and content changes here.
 
+In `profile.md`, `identity` is the education line, `incoming_role` and
+`current_role` are the recruiter essentials, `headline` is the one-line purpose,
+and `interests` is the personal line beneath it.
+
 ## Projects
 
 Copy an existing project file and give the copy a unique filename and `id`.

@@ -33,11 +33,13 @@
 			<div class="gta-brief-content">
 				<h1 id="gta-brief-name" tabindex="-1">{{name}}</h1>
 				<p class="gta-brief-education">{{subject}}<br>{{institution}}<br><span class="gta-brief-school-meta"><span>Expected {{graduation}}</span><span>{{gpa}} GPA</span></span></p>
+				<p class="gta-brief-intro">{{incoming_role}}</p>
 				<p class="gta-brief-intro">{{headline}}</p>
+				<p>{{interests}}</p>
 				<dl class="gta-brief-work">
 {{featured_roles_html}}
 				</dl>
-				<nav class="gta-brief-links" aria-label="Recruiter quick links"><a href="{{resume_url}}" data-brief-choice><span class="gta-brief-link-label">Resume <small>(PDF)</small></span></a><a href="./projects/" data-brief-choice><span class="gta-brief-link-label">Projects</span></a><a href="./contact/" data-brief-choice><span class="gta-brief-link-label">Contact</span></a></nav>
+				<nav class="gta-brief-links" aria-label="Recruiter quick links"><a href="{{resume_url}}" data-brief-choice><span class="gta-brief-link-label">Resume</span></a><a href="./projects/" data-brief-choice><span class="gta-brief-link-label">Projects</span></a><a href="./contact/" data-brief-choice><span class="gta-brief-link-label">Contact</span></a></nav>
 				<div class="gta-brief-continue"><button type="button" data-enter-world data-brief-choice hidden>Enter Grove Street</button><p id="gta-brief-note">Explore my portfolio as CJ.</p></div>
 			</div>
 		</section>
@@ -46,10 +48,13 @@
 			<header class="gta-help">
 				<h1>{{name}}</h1>
 				<div class="gta-arrival-frame"><div class="gta-arrival" id="gta-arrival"><div class="gta-arrival-copy">
-					<p class="gta-arrival-intro">{{headline}}</p>
 					<p class="gta-identity">{{identity}}</p>
+					<p class="gta-arrival-role">{{incoming_role}}</p>
+					<p class="gta-arrival-role">{{current_role}}</p>
+					<p class="gta-arrival-intro">{{headline}}</p>
+					<p class="gta-arrival-interests">{{interests}}</p>
 				</div></div></div>
-				<nav class="gta-world-links" aria-label="Quick portfolio links"><a href="{{resume_url}}" target="_blank" rel="noopener" aria-label="Resume PDF, opens in a new tab">Resume <small>PDF</small></a></nav>
+				<nav class="gta-world-links" aria-label="Quick portfolio links"><a href="{{resume_url}}" target="_blank" rel="noopener" aria-label="Resume, opens in a new tab">Resume</a></nav>
 			</header>
 			<div class="gta-game-hud" role="img" aria-label="Money $0. Health 100 percent. Wanted level 0 of 6."><img src="./assets/game/hud/fist.png" alt=""><div><span id="gta-clock">12:00</span><i class="gta-armor" hidden></i><i class="gta-health"></i><span class="gta-money">$00000000</span><span class="gta-wanted" aria-hidden="true"><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span><span class="gta-star"></span></span></div></div>
 			<p id="gta-cheat-feedback" class="gta-cheat-feedback" role="status" hidden></p><p id="gta-wasted" class="gta-wasted" role="status" hidden>Wasted</p>
@@ -66,7 +71,7 @@
             <nav class="grove-navigation" aria-label="Portfolio"><a href="./projects/">Projects</a><a href="./experience/">Experience</a><a href="./writings/">Writings</a><a href="#about">About</a><a href="./contact/">Contact</a></nav>
 		</section>
         <dialog id="grove-panel" class="grove-panel" aria-labelledby="grove-panel-title">
-            <header class="grove-panel-head"><h2 id="grove-panel-title" tabindex="-1">Projects</h2><a class="grove-panel-resume" href="{{resume_url}}" target="_blank" rel="noopener">Resume (PDF)</a><button type="button" class="grove-panel-close" aria-label="Return to Grove Street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Return</span></button></header>
+            <header class="grove-panel-head"><h2 id="grove-panel-title" tabindex="-1">Projects</h2><a class="grove-panel-resume" href="{{resume_url}}" target="_blank" rel="noopener">Resume</a><button type="button" class="grove-panel-close" aria-label="Return to Grove Street"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg><span>Return</span></button></header>
             <div class="grove-panel-content portfolio-content" aria-busy="false"></div>
             <nav class="grove-panel-nav" aria-label="Portfolio sections"><a href="./projects/">Projects</a><a href="./experience/">Experience</a><a href="./writings/">Writings</a><a href="#about">About</a><a href="./contact/">Contact</a></nav>
         </dialog>

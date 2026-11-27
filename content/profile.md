@@ -1,8 +1,11 @@
 ---
 name: Maharsh Jani
-description: Maharsh Jani - CS & Learning Sciences at UIUC. Software for AI tutors, research projects, experience, and writing on education and technology.
-headline: I build real-time learning tools for AI tutors.
-identity: CS & Learning Sciences at UIUC
+description: Maharsh Jani - Computer Science & Learning Sciences at UIUC, May 2028. Incoming SWE Intern at Apple, Summer 2027. Research Software Engineer at NSF AI INVITE Institute.
+headline: Using technology as a force for good.
+identity: Computer Science & Learning Sciences @ UIUC | May 2028
+incoming_role: Incoming SWE Intern at Apple | Summer 2027
+current_role: Research Software Engineer @ NSF AI INVITE Institute
+interests: Other interests include triathlons (swim, bike, run) and contrarian ideas.
 subject: Computer Science & Learning Sciences
 institution: University of Illinois Urbana-Champaign
 degree: BS Computer Science & Learning Sciences
