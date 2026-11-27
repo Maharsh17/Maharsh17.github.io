@@ -32,9 +32,8 @@
 			<div class="gta-brief-art" aria-hidden="true"></div>
 			<div class="gta-brief-content">
 				<h1 id="gta-brief-name" tabindex="-1">{{name}}</h1>
-				<p class="gta-brief-education">{{subject}}<br>{{institution}}<br><span class="gta-brief-school-meta"><span>Expected {{graduation}}</span><span>{{gpa}} GPA</span></span></p>
+				<p class="gta-brief-education">{{identity}}</p>
 				<p class="gta-brief-intro">{{incoming_role}} at {{incoming_organization}} | {{incoming_term}}</p>
-				<p class="gta-brief-intro">{{headline}}</p>
 				<p>{{interests}}</p>
 				<dl class="gta-brief-work">
 {{featured_roles_html}}
@@ -49,11 +48,10 @@
 				<h1>{{name}}</h1>
 				<div class="gta-arrival-frame"><div class="gta-arrival" id="gta-arrival"><div class="gta-arrival-copy" tabindex="0" role="region" aria-label="About Maharsh">
 					<p class="gta-identity">{{identity}}</p>
-					<dl class="gta-arrival-work">
-						<div><dt>{{incoming_role}}</dt><dd>{{incoming_organization}}<span>{{incoming_term}}</span></dd></div>
-						<div><dt>{{current_role}}</dt><dd>{{current_organization}}</dd></div>
-					</dl>
-					<p class="gta-arrival-intro">{{headline}}</p>
+					<div class="gta-arrival-work">
+						<p>{{incoming_role}} at {{incoming_organization}} <span>({{incoming_term}})</span></p>
+						<p>{{current_role}} at {{current_organization}}</p>
+					</div>
 					<p class="gta-arrival-interests">{{interests}}</p>
 				</div></div></div>
 				<nav class="gta-world-links" aria-label="Quick portfolio links"><a href="{{resume_url}}" target="_blank" rel="noopener" aria-label="Resume, opens in a new tab">Resume</a></nav>

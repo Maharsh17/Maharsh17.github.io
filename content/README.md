@@ -28,7 +28,7 @@ the top. Make layout changes in templates and content changes here.
 In `profile.md`, `identity` is the education line. `incoming_role`,
 `incoming_organization` and `incoming_term` describe the upcoming internship.
 `current_role` and `current_organization` describe the current position.
-`headline` is the one-line purpose, and `interests` is the personal line beneath it.
+`interests` is the personal line beneath the two roles.
 
 ## Projects
 

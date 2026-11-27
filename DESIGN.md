@@ -66,9 +66,9 @@ black into Grove Street, with CJ already grounded and in an idle pose.
 
 Maharsh's name, education and graduation date lead the introduction. Stack the
 incoming Apple internship and current NSF AI INVITE research role beneath it.
-Organizations use amber Futura at 22px on desktop and 19px on phones. Role titles
-use smaller white Futura. Follow with the purpose and interests in secondary
-text. Keep the native fonts and a soft dark scrim that dissolves into the street,
+Use plain white Futura at 13px for education and both roles, with no separate
+employer highlights. Follow with one conversational interests line at 12px.
+Keep the native fonts and a soft dark scrim that dissolves into the street,
 without a solid card around the introduction. All copy lives in content/profile.md.
 Moving, dragging the camera or opening content fades the copy out over 320ms and
 collapses its grid row over 550ms. Keep a smaller name and direct Resume link.

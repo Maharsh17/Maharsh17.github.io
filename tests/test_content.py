@@ -68,7 +68,7 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(self.build(check=True), 0)
         source = self.root / 'content/profile.md'
         lines = source.read_text().splitlines()
-        source.write_text('\n'.join('headline: A new introduction.' if line.startswith('headline:') else line for line in lines) + '\n')
+        source.write_text('\n'.join('identity: A new introduction.' if line.startswith('identity:') else line for line in lines) + '\n')
         before = (self.root / 'index.html').read_bytes()
         with self.assertRaisesRegex(ContentError, 'stale'):
             self.build(check=True)
